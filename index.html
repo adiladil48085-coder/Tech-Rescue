@@ -323,9 +323,33 @@
               <div class="settings-panel" id="panel-folders">
                 <div class="panel-header">
                   <h3>6. Folder Creation & Management</h3>
-                  <p>Create custom folders with accent colors that persist across all five global themes.</p>
+                  <p>Create custom categories and folders with accent colors that persist across all five global themes.</p>
                 </div>
+
+                <!-- CREATE NEW CATEGORY -->
                 <div class="surface-card">
+                  <h4 style="margin-bottom:10px;">Create New Category</h4>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Category Name</label>
+                      <input class="form-control" id="customCatNameInput" placeholder="e.g. SENSOR SECTION" />
+                    </div>
+                    <div class="form-group">
+                      <label>Color</label>
+                      <input class="form-control" id="customCatColorInput" type="color" value="#ec4899" style="height:40px;padding:4px;" />
+                    </div>
+                    <div class="form-group">
+                      <label>Icon (Emoji)</label>
+                      <input class="form-control" id="customCatIconInput" value="🧭" />
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" onclick="createCustomCategory()">+ Create Category</button>
+                  <div id="customCategoriesList" style="margin-top:14px;"></div>
+                </div>
+
+                <!-- CREATE NEW FOLDER -->
+                <div class="surface-card">
+                  <h4 style="margin-bottom:10px;">Create New Folder</h4>
                   <div class="form-grid">
                     <div class="form-group"><label>Folder Name</label><input class="form-control" id="folderNameInput" placeholder="e.g. USB-C Diagnostics" /></div>
                     <div class="form-group"><label>Category</label><select class="form-control" id="folderCategorySelect"></select></div>
@@ -438,5 +462,78 @@
 
   <script src="assets/js/db.js"></script>
   <script src="assets/js/app.js"></script>
+  <script>
+    function renderCustomCategoriesList() {
+      const el = document.getElementById('customCategoriesList');
+      if (!el || typeof state === 'undefined') return;
+      const list = state.customCategories || [];
+      if (!list.length) {
+        el.innerHTML = '<p style="font-size:12.5px;color:var(--text-muted);">No custom categories added yet.</p>';
+        return;
+      }
+      el.innerHTML = '<div class="flex-row">' + list.map(c => `
+        <span class="badge badge-local" style="padding:6px 10px;gap:8px;border:1px solid ${esc(c.color || '#ec4899')}">
+          <span>${esc(c.icon || '📁')} ${esc(c.name)}</span>
+          <button type="button" class="btn btn-sm btn-danger-outline" style="padding:1px 6px;" onclick="deleteCustomCategory('${esc(c.id)}')">✕</button>
+        </span>
+      `).join('') + '</div>';
+    }
+
+    window.createCustomCategory = function () {
+      const nameEl = document.getElementById('customCatNameInput');
+      const colorEl = document.getElementById('customCatColorInput');
+      const iconEl = document.getElementById('customCatIconInput');
+      const name = ((nameEl && nameEl.value) || '').trim();
+      if (!name) {
+        if (typeof toast === 'function') toast('Category name is required.', 'error');
+        return;
+      }
+      if (typeof state === 'undefined') return;
+      state.customCategories = state.customCategories || [];
+      const newCat = {
+        id: 'custom_cat_' + Date.now(),
+        name: name,
+        displayName: name,
+        color: (colorEl && colorEl.value) || '#ec4899',
+        icon: (iconEl && iconEl.value.trim()) || '📁',
+        source: 'local'
+      };
+      state.customCategories.push(newCat);
+      state.expandedCategories = state.expandedCategories || {};
+      state.expandedCategories[newCat.id] = true;
+      if (nameEl) nameEl.value = '';
+      if (typeof saveState === 'function') saveState();
+      if (typeof fillCategoryAndFolderSelects === 'function') fillCategoryAndFolderSelects();
+      if (typeof renderSidebar === 'function') renderSidebar();
+      if (typeof renderHome === 'function') renderHome();
+      renderCustomCategoriesList();
+      if (typeof toast === 'function') toast('New category created!', 'success');
+    };
+
+    window.deleteCustomCategory = function (id) {
+      if (typeof state === 'undefined') return;
+      const cat = (state.customCategories || []).find(c => c.id === id);
+      if (!cat) return;
+      const doDelete = () => {
+        state.customCategories = (state.customCategories || []).filter(c => c.id !== id);
+        state.folders = (state.folders || []).filter(f => f.categoryId !== id);
+        if (typeof saveState === 'function') saveState();
+        if (typeof fillCategoryAndFolderSelects === 'function') fillCategoryAndFolderSelects();
+        if (typeof renderSidebar === 'function') renderSidebar();
+        if (typeof renderHome === 'function') renderHome();
+        renderCustomCategoriesList();
+        if (typeof toast === 'function') toast('Custom category deleted.', 'success');
+      };
+      if (typeof confirmDelete === 'function') {
+        confirmDelete('Delete Custom Category', `Delete category "${cat.name}"?`, doDelete);
+      } else {
+        doDelete();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(renderCustomCategoriesList, 120);
+    });
+  </script>
 </body>
 </html>
