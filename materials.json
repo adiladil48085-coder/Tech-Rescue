@@ -1,0 +1,170 @@
+{
+  "appName": "Desktop Teaching Dashboard",
+  "version": "1.0.0",
+  "categories": [
+    {
+      "id": "charging-section",
+      "title": "Charging Section",
+      "icon": "battery-charging",
+      "description": "Mobile phone charging flow, BQ 25890H charging IC, and OVP protection circuits.",
+      "files": [
+        {
+          "id": "bq-25890h-charging",
+          "title": "BQ 25890H Charging Section",
+          "path": "materials/CHARGING SECTION/BQ 25890H Charging Section Interactive Smartboard.html",
+          "description": "Interactive smartboard for the BQ 25890H charging IC architecture and signal flow."
+        },
+        {
+          "id": "charging-flow-diagram",
+          "title": "Charging Flow Diagram",
+          "path": "materials/CHARGING SECTION/Charging Flow Diagram.html",
+          "description": "End-to-end mobile phone charging power flow diagram with step-by-step animations."
+        },
+        {
+          "id": "ovp-section",
+          "title": "OVP Section",
+          "path": "materials/CHARGING SECTION/OVP SECTION Interactive Smartboard.html",
+          "description": "Charging Over-Voltage Protection (OVP) circuit smartboard and diagnostics."
+        }
+      ]
+    },
+    {
+      "id": "communication-protocol",
+      "title": "Communication Protocol",
+      "icon": "cpu",
+      "description": "Serial bus and RF control interface protocols used in smartphone motherboards.",
+      "files": [
+        {
+          "id": "i2c-protocol",
+          "title": "I2C Communication Protocol",
+          "path": "materials/COMMUNICATION PROTOCOL/I2C Communication Protocol Smartboard.html",
+          "description": "Inter-Integrated Circuit (I2C) SDA/SCL communication protocol smartboard."
+        },
+        {
+          "id": "rffe-protocol",
+          "title": "RFFE Communication Protocol",
+          "path": "materials/COMMUNICATION PROTOCOL/RFFE Communication Protocol Smartboard.html",
+          "description": "RF Front-End Control Interface (RFFE) protocol and signal flow."
+        },
+        {
+          "id": "spi-protocol",
+          "title": "SPI Communication Protocol",
+          "path": "materials/COMMUNICATION PROTOCOL/SPI Communication Protocol Smartboard.html",
+          "description": "Serial Peripheral Interface (SPI) protocol interactive smartboard."
+        }
+      ]
+    },
+    {
+      "id": "lcd-backlight-section",
+      "title": "LCD Backlight Section",
+      "icon": "sun",
+      "description": "Display backlight driver ICs, boost circuits, and LED anode/cathode lines.",
+      "files": [
+        {
+          "id": "lcd-backlight-pmi",
+          "title": "LCD Backlight Section (PMI 8952 / 8937)",
+          "path": "materials/LCD BACKLIGHT SECTION/LCD BACKLIGHT SECTION (PMI 8952 _ 8937).html",
+          "description": "Backlight circuit architecture using PMI 8952 / 8937 power management IC."
+        },
+        {
+          "id": "lcd-backlight-u6001",
+          "title": "LCD Display Backlight (U6001 LM36274YFFR)",
+          "path": "materials/LCD BACKLIGHT SECTION/LCD Backlight Section.html",
+          "description": "LCD display backlight section built around U6001 (LM36274YFFR) driver IC."
+        }
+      ]
+    },
+    {
+      "id": "lcd-graphic-section",
+      "title": "LCD Graphic Section",
+      "icon": "monitor",
+      "description": "LCD display VSP/VSN positive and negative bias voltage graphic circuits.",
+      "files": [
+        {
+          "id": "lcd-graphic-u2301",
+          "title": "LCD Display Graphic Section (U2301 VSP / VSN)",
+          "path": "materials/LCD GRAPHIC SECTION/LCD Display Graphic Section.html",
+          "description": "LCD display graphic bias voltage section around U2301 (VSP / VSN)."
+        },
+        {
+          "id": "lcd-graphic-pmi",
+          "title": "LCD Graphic Section (PMI 8952 / 8937)",
+          "path": "materials/LCD GRAPHIC SECTION/LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard.html",
+          "description": "LCD graphic supply circuit using PMI 8952 / 8937."
+        }
+      ]
+    },
+    {
+      "id": "network-section",
+      "title": "Network Section",
+      "icon": "radio",
+      "description": "RF transceiver, APT power supply, and antenna band switch routing circuits.",
+      "files": [
+        {
+          "id": "network-apt-ic",
+          "title": "Network APT IC",
+          "path": "materials/NETWORK SECTION/NETWORK APT IC Interactive Smartboard.html",
+          "description": "VPA_APT power and RFFE2 control flow for smartphone network amplifiers."
+        },
+        {
+          "id": "sp3t-rf-switch",
+          "title": "SP3T RF Switch (Band 20 / 28 / 28B)",
+          "path": "materials/NETWORK SECTION/SP3T RF SWITCH (Band 20 _ Band 28 _ 28B) Smartboard.html",
+          "description": "SP3T RF switch routing for LTE Band 20, Band 28, and Band 28B."
+        },
+        {
+          "id": "spdt-rf-switch",
+          "title": "SPDT RF Switch (Band 20 / 28)",
+          "path": "materials/NETWORK SECTION/SPDT RF SWITCH (Band 20 _ Band 28) Smartboard.html",
+          "description": "SPDT RF switch routing for LTE Band 20 and Band 28."
+        },
+        {
+          "id": "wtr2965-rf-ic",
+          "title": "WTR2965 RF IC Network Section",
+          "path": "materials/NETWORK SECTION/WTR2965 RF IC Network Section Smartboard.html",
+          "description": "Qualcomm WTR2965 RF transceiver IC network section diagram."
+        }
+      ]
+    },
+    {
+      "id": "on-off-section",
+      "title": "ON / OFF Section",
+      "icon": "power",
+      "description": "Power key trigger and boot initiation circuitry.",
+      "files": [
+        {
+          "id": "on-off-smartboard",
+          "title": "ON / OFF Section",
+          "path": "materials/ON - OFF SECTION/ON _ OFF SECTION Interactive Smartboard.html",
+          "description": "Interactive smartboard covering the smartphone ON / OFF power button circuit."
+        }
+      ]
+    },
+    {
+      "id": "power-section",
+      "title": "Power Section",
+      "icon": "zap",
+      "description": "Main PMIC boot sequence, power rails, clock distribution, and platform power ICs.",
+      "files": [
+        {
+          "id": "mediatek-power-ic",
+          "title": "MediaTek Power IC",
+          "path": "materials/POWER SECTION/MediaTek Power IC Interactive Smartboard.html",
+          "description": "MediaTek PMIC power distribution and interactive teaching smartboard."
+        },
+        {
+          "id": "mt6358w-pmic",
+          "title": "MT6358W PMIC",
+          "path": "materials/POWER SECTION/MT6358W PMIC Smartboard.html",
+          "description": "MT6358W PMIC power, clock, and EMCP boot sequence diagram."
+        },
+        {
+          "id": "qualcomm-power-ic",
+          "title": "Qualcomm Power IC",
+          "path": "materials/POWER SECTION/Qualcomm Power IC Interactive Smartboard.html",
+          "description": "Qualcomm PMIC power rails and interactive diagnostic smartboard."
+        }
+      ]
+    }
+  ]
+}
