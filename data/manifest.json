@@ -158,6 +158,17 @@
     },
     {
       "id": "repo_3_1",
+      "title": "Ex 12 Data Communication & Protocols",
+      "filename": "Ex 12 Data Communication & Protocols.pdf",
+      "categoryId": "cat_3",
+      "categoryName": "COMMUNICATION PROTOCOL",
+      "path": "Tech Rescue/COMMUNICATION PROTOCOL/Ex 12 Data Communication & Protocols.pdf",
+      "size": 854072,
+      "type": "application/pdf",
+      "source": "repo"
+    },
+    {
+      "id": "repo_3_2",
       "title": "I2C Communication Protocol Smartboard",
       "filename": "I2C Communication Protocol Smartboard.html",
       "categoryId": "cat_3",
@@ -168,7 +179,7 @@
       "source": "repo"
     },
     {
-      "id": "repo_3_2",
+      "id": "repo_3_3",
       "title": "RFFE Communication Protocol Smartboard",
       "filename": "RFFE Communication Protocol Smartboard.html",
       "categoryId": "cat_3",
@@ -179,7 +190,7 @@
       "source": "repo"
     },
     {
-      "id": "repo_3_3",
+      "id": "repo_3_4",
       "title": "SPI Communication Protocol Smartboard",
       "filename": "SPI Communication Protocol Smartboard.html",
       "categoryId": "cat_3",
