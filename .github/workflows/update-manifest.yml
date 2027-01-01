@@ -19,6 +19,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           import os, json
+
           cat_colors = {
             "CHARGING SECTION": "#f59e0b",
             "COMMUNICATION PROTOCOL": "#3b82f6",
@@ -29,19 +30,72 @@ jobs:
             "POWER SECTION": "#10b981",
             "Challan": "#f97316"
           }
+
+          mime_map = {
+            ".html": "text/html",
+            ".htm": "text/html",
+            ".pdf": "application/pdf",
+            ".doc": "application/msword",
+            ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            ".txt": "text/plain",
+            ".rtf": "application/rtf",
+            ".xls": "application/vnd.ms-excel",
+            ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            ".ppt": "application/vnd.ms-powerpoint",
+            ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            ".png": "image/png",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".svg": "image/svg+xml",
+            ".gif": "image/gif",
+            ".webp": "image/webp",
+            ".zip": "application/zip"
+          }
+
+          allowed_exts = tuple(mime_map.keys())
           categories, lessons = [], []
           roots = ["Tech Rescue", "Challan"]
           cidx = 1
+
+          def scan_folder(folder_path, cat_id, cat_name, prefix_id):
+            fidx = 0
+            for root_dir, _, files in os.walk(folder_path):
+              for fname in sorted(files):
+                ext = os.path.splitext(fname)[1].lower()
+                if ext in allowed_exts:
+                  fidx += 1
+                  fp = os.path.join(root_dir, fname)
+                  rel_path = fp.replace("\\", "/")
+                  label_ext = ext.lstrip(".").upper()
+                  title = os.path.splitext(fname)[0]
+                  if ext not in (".html", ".htm"):
+                    title = f"{title} [{label_ext}]"
+                  lessons.append({
+                    "id": f"repo_{prefix_id}_{fidx}",
+                    "title": title,
+                    "filename": fname,
+                    "categoryId": cat_id,
+                    "categoryName": cat_name,
+                    "path": rel_path,
+                    "size": os.path.getsize(fp),
+                    "type": mime_map.get(ext, "application/octet-stream"),
+                    "source": "repo"
+                  })
+
           for r in roots:
             if not os.path.isdir(r):
               continue
             if r == "Challan":
               cat_id = f"cat_{cidx}"
-              categories.append({"id": cat_id, "name": "Challan", "displayName": "Challan", "color": cat_colors["Challan"], "icon": "🧾", "source": "repo"})
-              for fidx, fname in enumerate(sorted(os.listdir(r))):
-                fp = os.path.join(r, fname)
-                if os.path.isfile(fp) and fname.lower().endswith((".html", ".htm")):
-                  lessons.append({"id": f"repo_{cidx}_{fidx+1}", "title": os.path.splitext(fname)[0], "filename": fname, "categoryId": cat_id, "categoryName": "Challan", "path": fp.replace("\\", "/"), "size": os.path.getsize(fp), "type": "text/html", "source": "repo"})
+              categories.append({
+                "id": cat_id,
+                "name": "Challan",
+                "displayName": "Challan",
+                "color": cat_colors["Challan"],
+                "icon": "🧾",
+                "source": "repo"
+              })
+              scan_folder(r, cat_id, "Challan", cidx)
               cidx += 1
             else:
               for cat_name in sorted(os.listdir(r)):
@@ -49,15 +103,26 @@ jobs:
                 if not os.path.isdir(cp):
                   continue
                 cat_id = f"cat_{cidx}"
-                categories.append({"id": cat_id, "name": cat_name, "displayName": cat_name, "color": cat_colors.get(cat_name, "#6366f1"), "icon": "📁", "source": "repo"})
-                for fidx, fname in enumerate(sorted(os.listdir(cp))):
-                  fp = os.path.join(cp, fname)
-                  if os.path.isfile(fp) and fname.lower().endswith((".html", ".htm")):
-                    lessons.append({"id": f"repo_{cidx}_{fidx+1}", "title": os.path.splitext(fname)[0], "filename": fname, "categoryId": cat_id, "categoryName": cat_name, "path": fp.replace("\\", "/"), "size": os.path.getsize(fp), "type": "text/html", "source": "repo"})
+                categories.append({
+                  "id": cat_id,
+                  "name": cat_name,
+                  "displayName": cat_name,
+                  "color": cat_colors.get(cat_name, "#6366f1"),
+                  "icon": "📁",
+                  "source": "repo"
+                })
+                scan_folder(cp, cat_id, cat_name, cidx)
                 cidx += 1
+
           os.makedirs("data", exist_ok=True)
           with open("data/manifest.json", "w", encoding="utf-8") as f:
-            json.dump({"appName": "TECH RESCUE", "appSubtitle": "Desktop Teaching Dashboard", "version": "2.0.0", "categories": categories, "lessons": lessons}, f, indent=2)
+            json.dump({
+              "appName": "TECH RESCUE",
+              "appSubtitle": "Desktop Teaching Dashboard",
+              "version": "2.0.0",
+              "categories": categories,
+              "lessons": lessons
+            }, f, indent=2)
           EOF
       - name: Commit manifest
         run: |
