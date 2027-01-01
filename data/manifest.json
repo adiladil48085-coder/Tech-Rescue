@@ -310,6 +310,17 @@
     },
     {
       "id": "repo_7_1",
+      "title": "Ex 10 MTK Power Boot Sequence ",
+      "filename": "Ex 10 MTK Power Boot Sequence .pdf",
+      "categoryId": "cat_7",
+      "categoryName": "POWER SECTION",
+      "path": "Tech Rescue/POWER SECTION/Ex 10 MTK Power Boot Sequence .pdf",
+      "size": 268096,
+      "type": "application/pdf",
+      "source": "repo"
+    },
+    {
+      "id": "repo_7_2",
       "title": "MT6358W PMIC Smartboard",
       "filename": "MT6358W PMIC Smartboard.html",
       "categoryId": "cat_7",
@@ -320,7 +331,7 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_2",
+      "id": "repo_7_3",
       "title": "MediaTek Power IC Interactive Smartboard",
       "filename": "MediaTek Power IC Interactive Smartboard.html",
       "categoryId": "cat_7",
@@ -331,7 +342,7 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_3",
+      "id": "repo_7_4",
       "title": "Qualcomm Power IC Interactive Smartboard",
       "filename": "Qualcomm Power IC Interactive Smartboard.html",
       "categoryId": "cat_7",
