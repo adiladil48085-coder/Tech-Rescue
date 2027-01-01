@@ -260,5 +260,13 @@
       "type": "text/html",
       "source": "repo"
     }
+    {
+  "id": "cat_8",
+  "name": "Challan",
+  "displayName": "Challan",
+  "color": "#f97316",
+  "icon": "🧾",
+  "source": "repo"
+}
   ]
 }
