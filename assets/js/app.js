@@ -139,13 +139,14 @@ function getCategoryDisplayName(cat) {
 }
 
 function allLessonsList() {
+  const cats = allCategories();
   const localAsLessons = localFiles.map(f => ({
     id: f.id,
     title: f.name.replace(/\.[^.]+$/, ''),
     filename: f.name,
-    categoryId: f.categoryId || 'cat_1',
+    categoryId: f.categoryId || (cats[0] && cats[0].id) || 'cat_1',
     folderId: f.folderId || '',
-    categoryName: (allCategories().find(c => c.id === f.categoryId) || {}).name || 'Uncategorized',
+    categoryName: (cats.find(c => c.id === f.categoryId) || {}).name || 'Uncategorized',
     size: f.size,
     type: f.type,
     uploadedAt: f.uploadedAt,
@@ -258,7 +259,10 @@ function switchSettingsTab(tabName) {
   if (btn) btn.classList.add('active');
   if (panel) panel.classList.add('active');
   if (tabName === 'files') renderFilesTable();
-  if (tabName === 'folders') renderFoldersTable();
+  if (tabName === 'folders') {
+    renderFoldersTable();
+    if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
+  }
   if (tabName === 'delete') renderDeleteCenter();
   if (tabName === 'notes') renderNotesView('settings');
   if (tabName === 'shortcuts') renderShortcutsTable();
@@ -298,7 +302,6 @@ function renderSidebar() {
     if (isExpanded) {
       const childWrap = document.createElement('div');
       childWrap.className = 'cat-children hide-collapsed';
-      // Folders inside category
       catFolders.forEach(folder => {
         const fLabel = document.createElement('div');
         fLabel.style.cssText = 'font-size:11.5px;font-weight:700;padding:5px 6px;display:flex;align-items:center;gap:6px;color:' + (folder.color || 'var(--accent)');
@@ -308,7 +311,6 @@ function renderSidebar() {
           childWrap.appendChild(makeLessonLink(l));
         });
       });
-      // Direct lessons
       catLessons.filter(l => !l.folderId).forEach(l => {
         childWrap.appendChild(makeLessonLink(l));
       });
@@ -478,7 +480,6 @@ function bindEvents() {
     document.body.classList.toggle('presentation-mode');
   };
 
-  // Drag & Drop File Upload
   const dz = document.getElementById('fileDropzone');
   const fi = document.getElementById('fileInputPicker');
   dz.onclick = () => fi.click();
@@ -491,7 +492,6 @@ function bindEvents() {
   };
   fi.onchange = (e) => { handleFileUpload(e.target.files); fi.value = ''; };
 
-  // Global keyboard shortcuts (never interferes with typing or iframe content)
   document.addEventListener('keydown', (e) => {
     const tag = (e.target.tagName || '').toLowerCase();
     const inInput = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
@@ -576,7 +576,6 @@ window.execConfirmedDelete = async () => {
 
 /* ---------- Populate Settings Forms ---------- */
 function populateAllSettingsForms() {
-  // 1. Profile
   const p = state.profile;
   document.getElementById('profDisplayName').value = p.displayName || '';
   document.getElementById('profFullName').value = p.fullName || '';
@@ -587,7 +586,6 @@ function populateAllSettingsForms() {
   document.getElementById('profAdditional').value = p.additionalInfo || '';
   renderProfilePreview();
 
-  // 4. Branding
   const b = state.branding;
   document.getElementById('brandAppName').value = b.appName || 'TECH RESCUE';
   document.getElementById('brandAppSubtitle').value = b.appSubtitle || 'Desktop Teaching Dashboard';
@@ -595,12 +593,12 @@ function populateAllSettingsForms() {
   document.getElementById('brandLogoSize').value = b.logoSize || 38;
   renderLogoPreview();
 
-  // Populate Category/Folder selects
   fillCategoryAndFolderSelects();
   renderShortcutsTable();
   renderDashboardEditor();
   renderFilesTable();
   renderFoldersTable();
+  if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
   renderStorageStats();
   renderDeleteCenter();
   renderNotesView('settings');
@@ -669,7 +667,7 @@ window.saveProfileForm = () => {
 function renderShortcutsTable() {
   const tbody = document.getElementById('shortcutsTableBody');
   if (!tbody) return;
-  tbody.innerHTML = (state.shortcuts || []).map((s, i) => `
+  tbody.innerHTML = (state.shortcuts || []).map((s) => `
     <tr>
       <td>${esc(s.label)}</td>
       <td><span class="kbd" style="margin:0">${esc(s.keys)}</span></td>
