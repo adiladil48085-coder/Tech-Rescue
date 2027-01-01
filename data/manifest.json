@@ -66,14 +66,6 @@
       "color": "#6366f1",
       "icon": "\ud83d\udcc1",
       "source": "repo"
-    },
-    {
-      "id": "cat_9",
-      "name": "Test File",
-      "displayName": "Test File",
-      "color": "#6366f1",
-      "icon": "\ud83d\udcc1",
-      "source": "repo"
     }
   ],
   "lessons": [
@@ -339,17 +331,6 @@
       "path": "Tech Rescue/SUB BOARD DIAGRAM/4d70887386f07d03b2fb66aaf67374ec.jpg",
       "size": 26548,
       "type": "image/jpeg",
-      "source": "repo"
-    },
-    {
-      "id": "repo_9_1",
-      "title": "Exam Mark Sheet  ",
-      "filename": "Exam Mark Sheet  .pdf",
-      "categoryId": "cat_9",
-      "categoryName": "Test File",
-      "path": "Tech Rescue/Test File/Exam Mark Sheet  .pdf",
-      "size": 112502,
-      "type": "application/pdf",
       "source": "repo"
     }
   ]
