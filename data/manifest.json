@@ -69,14 +69,6 @@
     },
     {
       "id": "cat_9",
-      "name": "SIM SECTION",
-      "displayName": "SIM SECTION",
-      "color": "#6366f1",
-      "icon": "\ud83d\udcc1",
-      "source": "repo"
-    },
-    {
-      "id": "cat_10",
       "name": "SUB BOARD DIAGRAM",
       "displayName": "SUB BOARD DIAGRAM",
       "color": "#6366f1",
@@ -84,7 +76,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_11",
+      "id": "cat_10",
       "name": "Test File",
       "displayName": "Test File",
       "color": "#6366f1",
@@ -92,7 +84,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_12",
+      "id": "cat_11",
       "name": "WIFI SECTION",
       "displayName": "WIFI SECTION",
       "color": "#6366f1",
@@ -370,17 +362,6 @@
       "title": "4d70887386f07d03b2fb66aaf67374ec",
       "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
       "categoryId": "cat_9",
-      "categoryName": "SIM SECTION",
-      "path": "Tech Rescue/SIM SECTION/4d70887386f07d03b2fb66aaf67374ec.jpg",
-      "size": 26548,
-      "type": "image/jpeg",
-      "source": "repo"
-    },
-    {
-      "id": "repo_10_1",
-      "title": "4d70887386f07d03b2fb66aaf67374ec",
-      "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
-      "categoryId": "cat_10",
       "categoryName": "SUB BOARD DIAGRAM",
       "path": "Tech Rescue/SUB BOARD DIAGRAM/4d70887386f07d03b2fb66aaf67374ec.jpg",
       "size": 26548,
@@ -388,10 +369,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_11_1",
+      "id": "repo_10_1",
       "title": "Exam Mark Sheet  ",
       "filename": "Exam Mark Sheet  .pdf",
-      "categoryId": "cat_11",
+      "categoryId": "cat_10",
       "categoryName": "Test File",
       "path": "Tech Rescue/Test File/Exam Mark Sheet  .pdf",
       "size": 112502,
@@ -399,10 +380,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_12_1",
+      "id": "repo_11_1",
       "title": "4d70887386f07d03b2fb66aaf67374ec",
       "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
-      "categoryId": "cat_12",
+      "categoryId": "cat_11",
       "categoryName": "WIFI SECTION",
       "path": "Tech Rescue/WIFI SECTION/4d70887386f07d03b2fb66aaf67374ec.jpg",
       "size": 26548,
