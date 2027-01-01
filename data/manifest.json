@@ -2,14 +2,13 @@
   "appName": "TECH RESCUE",
   "appSubtitle": "Desktop Teaching Dashboard",
   "version": "2.0.0",
-  "generatedAt": "2026-12-31",
   "categories": [
     {
       "id": "cat_1",
       "name": "CHARGING SECTION",
       "displayName": "CHARGING SECTION",
       "color": "#f59e0b",
-      "icon": "\u26a1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -17,7 +16,7 @@
       "name": "COMMUNICATION PROTOCOL",
       "displayName": "COMMUNICATION PROTOCOL",
       "color": "#3b82f6",
-      "icon": "\ud83d\udd0c",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -25,7 +24,7 @@
       "name": "LCD BACKLIGHT SECTION",
       "displayName": "LCD BACKLIGHT SECTION",
       "color": "#eab308",
-      "icon": "\ud83d\udca1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -33,7 +32,7 @@
       "name": "LCD GRAPHIC SECTION",
       "displayName": "LCD GRAPHIC SECTION",
       "color": "#06b6d4",
-      "icon": "\ud83d\udda5\ufe0f",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -41,7 +40,7 @@
       "name": "NETWORK SECTION",
       "displayName": "NETWORK SECTION",
       "color": "#8b5cf6",
-      "icon": "\ud83d\udce1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -49,7 +48,7 @@
       "name": "ON - OFF SECTION",
       "displayName": "ON - OFF SECTION",
       "color": "#ef4444",
-      "icon": "\u23fb",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -57,7 +56,15 @@
       "name": "POWER SECTION",
       "displayName": "POWER SECTION",
       "color": "#10b981",
-      "icon": "\ud83d\udd0b",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    },
+    {
+      "id": "cat_8",
+      "name": "Test File",
+      "displayName": "Test File",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     }
   ],
