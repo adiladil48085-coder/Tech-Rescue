@@ -235,6 +235,17 @@
     },
     {
       "id": "repo_5_1",
+      "title": "Ex 07 LCD Graphic Section ",
+      "filename": "Ex 07 LCD Graphic Section .pdf",
+      "categoryId": "cat_5",
+      "categoryName": "LCD GRAPHIC SECTION",
+      "path": "Tech Rescue/LCD GRAPHIC SECTION/Ex 07 LCD Graphic Section .pdf",
+      "size": 398358,
+      "type": "application/pdf",
+      "source": "repo"
+    },
+    {
+      "id": "repo_5_2",
       "title": "LCD Display Graphic Section",
       "filename": "LCD Display Graphic Section.html",
       "categoryId": "cat_5",
@@ -245,7 +256,7 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_2",
+      "id": "repo_5_3",
       "title": "LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard",
       "filename": "LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard.html",
       "categoryId": "cat_5",
