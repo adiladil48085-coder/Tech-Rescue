@@ -21,6 +21,14 @@
     },
     {
       "id": "cat_3",
+      "name": "DEAD PHONE SOLUTION",
+      "displayName": "DEAD PHONE SOLUTION",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    },
+    {
+      "id": "cat_4",
       "name": "LCD BACKLIGHT SECTION",
       "displayName": "LCD BACKLIGHT SECTION",
       "color": "#eab308",
@@ -28,7 +36,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_4",
+      "id": "cat_5",
       "name": "LCD GRAPHIC SECTION",
       "displayName": "LCD GRAPHIC SECTION",
       "color": "#06b6d4",
@@ -36,7 +44,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_5",
+      "id": "cat_6",
       "name": "NETWORK SECTION",
       "displayName": "NETWORK SECTION",
       "color": "#8b5cf6",
@@ -44,7 +52,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_6",
+      "id": "cat_7",
       "name": "ON - OFF SECTION",
       "displayName": "ON - OFF SECTION",
       "color": "#ef4444",
@@ -52,7 +60,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_7",
+      "id": "cat_8",
       "name": "POWER SECTION",
       "displayName": "POWER SECTION",
       "color": "#10b981",
@@ -60,7 +68,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_8",
+      "id": "cat_9",
       "name": "SUB BOARD DIAGRAM",
       "displayName": "SUB BOARD DIAGRAM",
       "color": "#6366f1",
@@ -68,7 +76,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_9",
+      "id": "cat_10",
       "name": "Test File",
       "displayName": "Test File",
       "color": "#6366f1",
@@ -167,9 +175,20 @@
     },
     {
       "id": "repo_3_1",
+      "title": "Ex 11 Dead Phone Solution ",
+      "filename": "Ex 11 Dead Phone Solution .pdf",
+      "categoryId": "cat_3",
+      "categoryName": "DEAD PHONE SOLUTION",
+      "path": "Tech Rescue/DEAD PHONE SOLUTION/Ex 11 Dead Phone Solution .pdf",
+      "size": 443025,
+      "type": "application/pdf",
+      "source": "repo"
+    },
+    {
+      "id": "repo_4_1",
       "title": "Ex 08 LCD Backlight Section ",
       "filename": "Ex 08 LCD Backlight Section .pdf",
-      "categoryId": "cat_3",
+      "categoryId": "cat_4",
       "categoryName": "LCD BACKLIGHT SECTION",
       "path": "Tech Rescue/LCD BACKLIGHT SECTION/Ex 08 LCD Backlight Section .pdf",
       "size": 345291,
@@ -177,10 +196,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_3_2",
+      "id": "repo_4_2",
       "title": "LCD BACKLIGHT SECTION (PMI 8952 _ 8937)",
       "filename": "LCD BACKLIGHT SECTION (PMI 8952 _ 8937).html",
-      "categoryId": "cat_3",
+      "categoryId": "cat_4",
       "categoryName": "LCD BACKLIGHT SECTION",
       "path": "Tech Rescue/LCD BACKLIGHT SECTION/LCD BACKLIGHT SECTION (PMI 8952 _ 8937).html",
       "size": 81911,
@@ -188,10 +207,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_3_3",
+      "id": "repo_4_3",
       "title": "LCD Backlight Section",
       "filename": "LCD Backlight Section.html",
-      "categoryId": "cat_3",
+      "categoryId": "cat_4",
       "categoryName": "LCD BACKLIGHT SECTION",
       "path": "Tech Rescue/LCD BACKLIGHT SECTION/LCD Backlight Section.html",
       "size": 105447,
@@ -199,10 +218,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_4_1",
+      "id": "repo_5_1",
       "title": "Ex 07 LCD Graphic Section ",
       "filename": "Ex 07 LCD Graphic Section .pdf",
-      "categoryId": "cat_4",
+      "categoryId": "cat_5",
       "categoryName": "LCD GRAPHIC SECTION",
       "path": "Tech Rescue/LCD GRAPHIC SECTION/Ex 07 LCD Graphic Section .pdf",
       "size": 398358,
@@ -210,10 +229,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_4_2",
+      "id": "repo_5_2",
       "title": "LCD Display Graphic Section",
       "filename": "LCD Display Graphic Section.html",
-      "categoryId": "cat_4",
+      "categoryId": "cat_5",
       "categoryName": "LCD GRAPHIC SECTION",
       "path": "Tech Rescue/LCD GRAPHIC SECTION/LCD Display Graphic Section.html",
       "size": 90812,
@@ -221,10 +240,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_4_3",
+      "id": "repo_5_3",
       "title": "LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard",
       "filename": "LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard.html",
-      "categoryId": "cat_4",
+      "categoryId": "cat_5",
       "categoryName": "LCD GRAPHIC SECTION",
       "path": "Tech Rescue/LCD GRAPHIC SECTION/LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard.html",
       "size": 83541,
@@ -232,10 +251,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_1",
+      "id": "repo_6_1",
       "title": "Ex 09  Network & Wifi BT ",
       "filename": "Ex 09  Network & Wifi BT .pdf",
-      "categoryId": "cat_5",
+      "categoryId": "cat_6",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/Ex 09  Network & Wifi BT .pdf",
       "size": 2120444,
@@ -243,10 +262,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_2",
+      "id": "repo_6_2",
       "title": "NETWORK APT IC Interactive Smartboard",
       "filename": "NETWORK APT IC Interactive Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_6",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/NETWORK APT IC Interactive Smartboard.html",
       "size": 85015,
@@ -254,10 +273,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_3",
+      "id": "repo_6_3",
       "title": "SP3T RF SWITCH (Band 20 _ Band 28 _ 28B) Smartboard",
       "filename": "SP3T RF SWITCH (Band 20 _ Band 28 _ 28B) Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_6",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/SP3T RF SWITCH (Band 20 _ Band 28 _ 28B) Smartboard.html",
       "size": 82719,
@@ -265,10 +284,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_4",
+      "id": "repo_6_4",
       "title": "SPDT RF SWITCH (Band 20 _ Band 28) Smartboard",
       "filename": "SPDT RF SWITCH (Band 20 _ Band 28) Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_6",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/SPDT RF SWITCH (Band 20 _ Band 28) Smartboard.html",
       "size": 78706,
@@ -276,10 +295,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_5",
+      "id": "repo_6_5",
       "title": "WTR2965 RF IC Network Section Smartboard",
       "filename": "WTR2965 RF IC Network Section Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_6",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/WTR2965 RF IC Network Section Smartboard.html",
       "size": 87950,
@@ -287,10 +306,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_6_1",
+      "id": "repo_7_1",
       "title": "Ex 04 ON OFF Section  ",
       "filename": "Ex 04 ON OFF Section  .pdf",
-      "categoryId": "cat_6",
+      "categoryId": "cat_7",
       "categoryName": "ON - OFF SECTION",
       "path": "Tech Rescue/ON - OFF SECTION/Ex 04 ON OFF Section  .pdf",
       "size": 175086,
@@ -298,10 +317,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_6_2",
+      "id": "repo_7_2",
       "title": "ON _ OFF SECTION Interactive Smartboard",
       "filename": "ON _ OFF SECTION Interactive Smartboard.html",
-      "categoryId": "cat_6",
+      "categoryId": "cat_7",
       "categoryName": "ON - OFF SECTION",
       "path": "Tech Rescue/ON - OFF SECTION/ON _ OFF SECTION Interactive Smartboard.html",
       "size": 80386,
@@ -309,10 +328,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_1",
+      "id": "repo_8_1",
       "title": "Ex 10 MTK Power Boot Sequence ",
       "filename": "Ex 10 MTK Power Boot Sequence .pdf",
-      "categoryId": "cat_7",
+      "categoryId": "cat_8",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/Ex 10 MTK Power Boot Sequence .pdf",
       "size": 268096,
@@ -320,10 +339,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_2",
+      "id": "repo_8_2",
       "title": "MT6358W PMIC Smartboard",
       "filename": "MT6358W PMIC Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_8",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/MT6358W PMIC Smartboard.html",
       "size": 84800,
@@ -331,10 +350,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_3",
+      "id": "repo_8_3",
       "title": "MediaTek Power IC Interactive Smartboard",
       "filename": "MediaTek Power IC Interactive Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_8",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/MediaTek Power IC Interactive Smartboard.html",
       "size": 83222,
@@ -342,10 +361,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_4",
+      "id": "repo_8_4",
       "title": "Qualcomm Power IC Interactive Smartboard",
       "filename": "Qualcomm Power IC Interactive Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_8",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/Qualcomm Power IC Interactive Smartboard.html",
       "size": 84337,
@@ -353,10 +372,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_8_1",
+      "id": "repo_9_1",
       "title": "4d70887386f07d03b2fb66aaf67374ec",
       "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
-      "categoryId": "cat_8",
+      "categoryId": "cat_9",
       "categoryName": "SUB BOARD DIAGRAM",
       "path": "Tech Rescue/SUB BOARD DIAGRAM/4d70887386f07d03b2fb66aaf67374ec.jpg",
       "size": 26548,
@@ -364,10 +383,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_9_1",
+      "id": "repo_10_1",
       "title": "4d70887386f07d03b2fb66aaf67374ec",
       "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
-      "categoryId": "cat_9",
+      "categoryId": "cat_10",
       "categoryName": "Test File",
       "path": "Tech Rescue/Test File/4d70887386f07d03b2fb66aaf67374ec.jpg",
       "size": 26548,
@@ -375,10 +394,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_9_2",
+      "id": "repo_10_2",
       "title": "Ex 01 All Section Voltage Master Chart ",
       "filename": "Ex 01 All Section Voltage Master Chart .pdf",
-      "categoryId": "cat_9",
+      "categoryId": "cat_10",
       "categoryName": "Test File",
       "path": "Tech Rescue/Test File/Ex 01 All Section Voltage Master Chart .pdf",
       "size": 156813,
@@ -386,10 +405,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_9_3",
+      "id": "repo_10_3",
       "title": "Tech Rescue \u2014  Charging Flow Diagram",
       "filename": "Tech Rescue \u2014  Charging Flow Diagram.html",
-      "categoryId": "cat_9",
+      "categoryId": "cat_10",
       "categoryName": "Test File",
       "path": "Tech Rescue/Test File/Tech Rescue \u2014  Charging Flow Diagram.html",
       "size": 108133,
@@ -397,10 +416,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_9_4",
+      "id": "repo_10_4",
       "title": "Tool kit list",
       "filename": "Tool kit list.docx",
-      "categoryId": "cat_9",
+      "categoryId": "cat_10",
       "categoryName": "Test File",
       "path": "Tech Rescue/Test File/Tool kit list.docx",
       "size": 22105,
