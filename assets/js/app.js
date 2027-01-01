@@ -261,7 +261,7 @@ function switchSettingsTab(tabName) {
   if (tabName === 'files') renderFilesTable();
   if (tabName === 'folders') {
     renderFoldersTable();
-    if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
+    if (typeof renderCustomCategoriesList === 'function') renderCustomCategoriesList();
   }
   if (tabName === 'delete') renderDeleteCenter();
   if (tabName === 'notes') renderNotesView('settings');
@@ -324,7 +324,23 @@ function makeLessonLink(l) {
   const btn = document.createElement('button');
   btn.className = 'lesson-link' + (currentLesson && currentLesson.id === l.id ? ' active' : '');
   btn.title = l.title + (l.source === 'local' ? ' (Local Upload)' : ' (Repository)');
-  btn.textContent = (l.source === 'local' ? '📎 ' : '📄 ') + l.title;
+  const ext = (l.filename || '').split('.').pop().toLowerCase();
+  const icon = l.source === 'local'
+    ? '📎 '
+    : ext === 'pdf'
+      ? '📕 '
+      : ['doc', 'docx'].includes(ext)
+        ? '📘 '
+        : ['xls', 'xlsx'].includes(ext)
+          ? '📗 '
+          : ['ppt', 'pptx'].includes(ext)
+            ? '📙 '
+            : ['png', 'jpg', 'jpeg', 'svg', 'gif', 'webp'].includes(ext)
+              ? '🖼️ '
+              : ext === 'zip'
+                ? '🗜️ '
+                : '📄 ';
+  btn.textContent = icon + l.title;
   btn.onclick = () => openLesson(l.id);
   return btn;
 }
@@ -388,6 +404,17 @@ window.expandAndShowCat = (catId) => {
   if (l) openLesson(l.id);
 };
 
+function renderFileFallbackCard(title, filename, url, typeLabel) {
+  return `<div style="font-family:sans-serif;padding:48px 24px;text-align:center;max-width:640px;margin:0 auto;">
+    <h2 style="margin-bottom:10px;color:#0f172a;">${esc(title)}</h2>
+    <p style="color:#475569;margin-bottom:18px;font-size:14px;">File: <strong>${esc(filename)}</strong> (${esc(typeLabel || 'File')})</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="${esc(url)}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;background:#0f172a;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">Open in New Tab</a>
+      <a href="${esc(url)}" download="${esc(filename)}" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">Download File</a>
+    </div>
+  </div>`;
+}
+
 /* ---------- Viewer ---------- */
 async function openLesson(id, saveHistory = true) {
   const lessons = allLessonsList();
@@ -409,21 +436,32 @@ async function openLesson(id, saveHistory = true) {
   const frame = document.getElementById('viewerFrame');
   if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
 
+  const ext = (lesson.filename || lesson.path || '').split('.').pop().toLowerCase();
+  const mime = (lesson.type || '').toLowerCase();
+
   if (lesson.source === 'repo') {
-    frame.src = lesson.path;
+    const encodedPath = encodeURI(lesson.path);
+    if (['html', 'htm', 'pdf', 'png', 'jpg', 'jpeg', 'svg', 'gif', 'webp', 'txt'].includes(ext)) {
+      frame.removeAttribute('srcdoc');
+      frame.src = encodedPath;
+    } else {
+      frame.removeAttribute('src');
+      frame.srcdoc = renderFileFallbackCard(lesson.title, lesson.filename || lesson.path, encodedPath, ext.toUpperCase());
+    }
   } else {
     const rec = await TRDB.getFile(lesson.id);
     if (!rec) { toast('Local file not found in IndexedDB.', 'error'); return; }
     const blob = new Blob([rec.data], { type: rec.type || 'application/octet-stream' });
     currentBlobUrl = URL.createObjectURL(blob);
-    if ((rec.type || '').includes('html') || (rec.type || '').includes('pdf') || (rec.type || '').startsWith('image/') || (rec.type || '').startsWith('text/')) {
+    if (
+      mime.includes('html') || mime.includes('pdf') || mime.startsWith('image/') || mime.startsWith('text/') ||
+      ['html', 'htm', 'pdf', 'png', 'jpg', 'jpeg', 'svg', 'gif', 'webp', 'txt'].includes(ext)
+    ) {
+      frame.removeAttribute('srcdoc');
       frame.src = currentBlobUrl;
     } else {
-      frame.srcdoc = `<div style="font-family:sans-serif;padding:48px;text-align:center;">
-        <h2>${esc(rec.name)}</h2>
-        <p style="color:#666;margin:12px 0;">Preview is not supported in browser for this format (${esc(rec.type || 'binary')}).</p>
-        <a href="${currentBlobUrl}" download="${esc(rec.name)}" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;">Download File</a>
-      </div>`;
+      frame.removeAttribute('src');
+      frame.srcdoc = renderFileFallbackCard(rec.name, rec.name, currentBlobUrl, ext.toUpperCase() || rec.type || 'binary');
     }
   }
   switchView('viewer');
@@ -598,7 +636,7 @@ function populateAllSettingsForms() {
   renderDashboardEditor();
   renderFilesTable();
   renderFoldersTable();
-  if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
+  if (typeof renderCustomCategoriesList === 'function') renderCustomCategoriesList();
   renderStorageStats();
   renderDeleteCenter();
   renderNotesView('settings');
@@ -614,487 +652,4 @@ function fillCategoryAndFolderSelects() {
   const folderOpts = `<option value="">(Root / No Folder)</option>` + state.folders.map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
   ['uploadFolderSelect', 'noteFolderSelect', 'stNoteFolderSelect'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.innerHTML = folderOpts;
-  });
-  const lessonOpts = `<option value="">(None)</option>` + manifest.lessons.map(l => `<option value="${esc(l.id)}">${esc(l.title)}</option>`).join('');
-  ['noteLessonSelect', 'stNoteLessonSelect'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = lessonOpts;
-  });
-}
-
-/* ---------- 1. PROFILE MANAGEMENT ---------- */
-function renderProfilePreview() {
-  const box = document.getElementById('profilePicPreview');
-  if (profilePicData) box.innerHTML = `<img src="${profilePicData}" alt="Preview" />`;
-  else box.textContent = (state.profile.displayName || 'I').charAt(0).toUpperCase();
-}
-window.handleProfilePicUpload = (input) => {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    profilePicData = e.target.result;
-    await TRDB.setAsset('profilePic', profilePicData);
-    renderProfilePreview();
-    applyProfileUI();
-    toast('Profile picture updated.', 'success');
-  };
-  reader.readAsDataURL(file);
-};
-window.removeProfilePic = async () => {
-  profilePicData = null;
-  await TRDB.deleteAsset('profilePic');
-  renderProfilePreview();
-  applyProfileUI();
-  toast('Profile picture removed.', 'info');
-};
-window.saveProfileForm = () => {
-  state.profile = {
-    displayName: document.getElementById('profDisplayName').value.trim(),
-    fullName: document.getElementById('profFullName').value.trim(),
-    phone: document.getElementById('profPhone').value.trim(),
-    email: document.getElementById('profEmail').value.trim(),
-    designation: document.getElementById('profDesignation').value.trim(),
-    description: document.getElementById('profDescription').value.trim(),
-    additionalInfo: document.getElementById('profAdditional').value.trim()
-  };
-  saveState();
-  applyProfileUI();
-};
-
-/* ---------- 2. KEYBOARD SHORTCUTS ---------- */
-function renderShortcutsTable() {
-  const tbody = document.getElementById('shortcutsTableBody');
-  if (!tbody) return;
-  tbody.innerHTML = (state.shortcuts || []).map((s) => `
-    <tr>
-      <td>${esc(s.label)}</td>
-      <td><span class="kbd" style="margin:0">${esc(s.keys)}</span></td>
-      <td><code>${esc(s.action)}</code></td>
-      <td>
-        <button class="btn btn-sm" onclick="editShortcut('${esc(s.id)}')">Edit</button>
-        <button class="btn btn-sm btn-danger-outline" onclick="deleteShortcut('${esc(s.id)}')">Delete</button>
-      </td>
-    </tr>`).join('');
-}
-window.saveShortcutForm = () => {
-  const label = document.getElementById('scLabel').value.trim();
-  const keys = document.getElementById('scKeys').value.trim();
-  const action = document.getElementById('scAction').value;
-  const editId = document.getElementById('scEditId').value;
-  if (!label || !keys) { toast('Please provide both label and key combination.', 'error'); return; }
-  const conflict = state.shortcuts.find(s => normalizeCombo(s.keys) === normalizeCombo(keys) && s.id !== editId);
-  if (conflict) { toast(`Conflict detected! "${keys}" is already assigned to "${conflict.label}".`, 'error'); return; }
-  if (editId) {
-    const idx = state.shortcuts.findIndex(s => s.id === editId);
-    if (idx >= 0) state.shortcuts[idx] = { id: editId, label, keys, action };
-  } else {
-    state.shortcuts.push({ id: 'sc_' + Date.now(), label, keys, action });
-  }
-  document.getElementById('scEditId').value = '';
-  document.getElementById('scLabel').value = '';
-  document.getElementById('scKeys').value = '';
-  saveState();
-  renderShortcutsTable();
-};
-window.editShortcut = (id) => {
-  const s = state.shortcuts.find(x => x.id === id);
-  if (!s) return;
-  document.getElementById('scEditId').value = s.id;
-  document.getElementById('scLabel').value = s.label;
-  document.getElementById('scKeys').value = s.keys;
-  document.getElementById('scAction').value = s.action;
-};
-window.deleteShortcut = (id) => {
-  const s = state.shortcuts.find(x => x.id === id);
-  if (!s) return;
-  confirmDelete('Delete Shortcut', `Delete shortcut "${s.label}" (${s.keys})?`, () => {
-    state.shortcuts = state.shortcuts.filter(x => x.id !== id);
-    saveState();
-    renderShortcutsTable();
-  });
-};
-window.resetDefaultShortcuts = () => {
-  state.shortcuts = JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS));
-  saveState();
-  renderShortcutsTable();
-};
-
-/* ---------- 3. DASHBOARD HOME EDITOR ---------- */
-function renderDashboardEditor() {
-  const dh = state.dashboardHome;
-  document.getElementById('dhTitle').value = dh.title || '';
-  document.getElementById('dhWelcomeHeading').value = dh.welcomeHeading || '';
-  document.getElementById('dhWelcomeDesc').value = dh.welcomeDescription || '';
-  document.getElementById('dhMainText').value = dh.mainText || '';
-  document.getElementById('dhVisStats').checked = !!dh.visibility.stats;
-  document.getElementById('dhVisFav').checked = !!dh.visibility.favorites;
-  document.getElementById('dhVisRecent').checked = !!dh.visibility.recent;
-  document.getElementById('dhVisCat').checked = !!dh.visibility.categories;
-}
-window.saveDashboardEditor = () => {
-  state.dashboardHome.title = document.getElementById('dhTitle').value.trim();
-  state.dashboardHome.welcomeHeading = document.getElementById('dhWelcomeHeading').value.trim();
-  state.dashboardHome.welcomeDescription = document.getElementById('dhWelcomeDesc').value.trim();
-  state.dashboardHome.mainText = document.getElementById('dhMainText').value.trim();
-  state.dashboardHome.visibility = {
-    stats: document.getElementById('dhVisStats').checked,
-    favorites: document.getElementById('dhVisFav').checked,
-    recent: document.getElementById('dhVisRecent').checked,
-    categories: document.getElementById('dhVisCat').checked
-  };
-  saveState();
-  renderHome();
-};
-window.resetDashboardEditor = () => {
-  state.dashboardHome = JSON.parse(JSON.stringify(DEFAULT_STATE.dashboardHome));
-  saveState();
-  renderDashboardEditor();
-  renderHome();
-};
-
-/* ---------- 4. WEB APP BRANDING ---------- */
-function renderLogoPreview() {
-  const box = document.getElementById('brandLogoPreview');
-  if (appLogoData) box.innerHTML = `<img src="${appLogoData}" alt="App Logo" />`;
-  else box.textContent = 'TR';
-}
-window.handleLogoUpload = (input) => {
-  const f = input.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = async (e) => {
-    appLogoData = e.target.result;
-    await TRDB.setAsset('appLogo', appLogoData);
-    renderLogoPreview();
-    applyBranding();
-    toast('Application logo updated.', 'success');
-  };
-  r.readAsDataURL(f);
-};
-window.handleFaviconUpload = (input) => {
-  const f = input.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = async (e) => {
-    appFaviconData = e.target.result;
-    await TRDB.setAsset('appFavicon', appFaviconData);
-    applyBranding();
-    toast('Favicon updated.', 'success');
-  };
-  r.readAsDataURL(f);
-};
-window.saveBrandingForm = () => {
-  state.branding = {
-    appName: document.getElementById('brandAppName').value.trim() || 'TECH RESCUE',
-    appSubtitle: document.getElementById('brandAppSubtitle').value.trim() || 'Desktop Teaching Dashboard',
-    brandingText: document.getElementById('brandText').value.trim(),
-    logoSize: Number(document.getElementById('brandLogoSize').value) || 38
-  };
-  saveState();
-  applyBranding();
-};
-window.resetBranding = async () => {
-  state.branding = JSON.parse(JSON.stringify(DEFAULT_STATE.branding));
-  appLogoData = null;
-  appFaviconData = null;
-  await TRDB.deleteAsset('appLogo');
-  await TRDB.deleteAsset('appFavicon');
-  renderLogoPreview();
-  populateAllSettingsForms();
-  applyBranding();
-  saveState();
-};
-
-/* ---------- 5. FILE UPLOAD & DOWNLOAD MANAGER ---------- */
-async function handleFileUpload(fileList) {
-  if (!fileList || !fileList.length) return;
-  const catId = document.getElementById('uploadCategorySelect').value;
-  const folderId = document.getElementById('uploadFolderSelect').value;
-  const bar = document.getElementById('uploadProgressFill');
-  let added = 0;
-
-  for (let i = 0; i < fileList.length; i++) {
-    const file = fileList[i];
-    const dup = localFiles.find(f => f.name === file.name && f.size === file.size && f.categoryId === catId && f.folderId === folderId);
-    if (dup) {
-      toast(`Skipped duplicate: ${file.name}`, 'info');
-      continue;
-    }
-    const buf = await file.arrayBuffer();
-    const record = {
-      id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-      name: file.name,
-      type: file.type || 'application/octet-stream',
-      size: file.size,
-      categoryId: catId,
-      folderId: folderId,
-      uploadedAt: new Date().toISOString(),
-      data: buf
-    };
-    await TRDB.putFile(record);
-    localFiles.push(record);
-    added++;
-    bar.style.width = Math.round(((i + 1) / fileList.length) * 100) + '%';
-  }
-  setTimeout(() => { bar.style.width = '0%'; }, 900);
-  renderFilesTable();
-  renderSidebar();
-  renderHome();
-  toast(`Uploaded ${added} file(s) to local IndexedDB storage.`, 'success');
-}
-
-function renderFilesTable() {
-  const tbody = document.getElementById('filesTableBody');
-  if (!tbody) return;
-  const rows = [];
-  localFiles.forEach(f => {
-    const cat = allCategories().find(c => c.id === f.categoryId);
-    rows.push(`<tr>
-      <td>${esc(f.name)} <span class="badge badge-local">Local</span></td>
-      <td>${esc(cat ? getCategoryDisplayName(cat) : '—')}</td>
-      <td>${formatBytes(f.size)}</td>
-      <td>${new Date(f.uploadedAt).toLocaleDateString()}</td>
-      <td>
-        <button class="btn btn-sm" onclick="openLesson('${esc(f.id)}')">Open</button>
-        <button class="btn btn-sm" onclick="downloadLocalFile('${esc(f.id)}')">Download</button>
-        <button class="btn btn-sm btn-danger-outline" onclick="promptDeleteLocalFile('${esc(f.id)}')">Delete</button>
-      </td>
-    </tr>`);
-  });
-  manifest.lessons.forEach(l => {
-    rows.push(`<tr>
-      <td>${esc(l.filename)} <span class="badge badge-repo">GitHub Repo</span></td>
-      <td>${esc(l.categoryName)}</td>
-      <td>${formatBytes(l.size)}</td>
-      <td>Repository</td>
-      <td>
-        <button class="btn btn-sm" onclick="openLesson('${esc(l.id)}')">Open</button>
-        <a class="btn btn-sm" href="${esc(l.path)}" download>Download</a>
-      </td>
-    </tr>`);
-  });
-  tbody.innerHTML = rows.join('');
-}
-
-window.downloadLocalFile = async (id) => {
-  const rec = await TRDB.getFile(id);
-  if (!rec) return;
-  const url = URL.createObjectURL(new Blob([rec.data], { type: rec.type }));
-  const a = document.createElement('a');
-  a.href = url; a.download = rec.name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
-window.promptDeleteLocalFile = (id) => {
-  const rec = localFiles.find(f => f.id === id);
-  if (!rec) return;
-  confirmDelete('Delete Local File', `Delete "${rec.name}" from browser-local IndexedDB storage?`, async () => {
-    await TRDB.deleteFile(id);
-    localFiles = localFiles.filter(f => f.id !== id);
-    renderFilesTable();
-    renderSidebar();
-    renderHome();
-    toast('Local file deleted.', 'success');
-  });
-};
-
-/* ---------- 6. FOLDER MANAGEMENT ---------- */
-window.createFolder = () => {
-  const name = document.getElementById('folderNameInput').value.trim();
-  const catId = document.getElementById('folderCategorySelect').value;
-  const color = document.getElementById('folderColorInput').value;
-  const icon = document.getElementById('folderIconInput').value.trim() || '📁';
-  const desc = document.getElementById('folderDescInput').value.trim();
-  if (!name) { toast('Folder name is required.', 'error'); return; }
-  state.folders.push({ id: 'fld_' + Date.now(), name, categoryId: catId, color, icon, description: desc });
-  document.getElementById('folderNameInput').value = '';
-  document.getElementById('folderDescInput').value = '';
-  saveState();
-  fillCategoryAndFolderSelects();
-  renderFoldersTable();
-  renderSidebar();
-};
-function renderFoldersTable() {
-  const tbody = document.getElementById('foldersTableBody');
-  if (!tbody) return;
-  tbody.innerHTML = state.folders.map(f => {
-    const cat = allCategories().find(c => c.id === f.categoryId);
-    const count = localFiles.filter(x => x.folderId === f.id).length;
-    return `<tr>
-      <td><span style="color:${esc(f.color)}">${esc(f.icon)}</span> <strong>${esc(f.name)}</strong></td>
-      <td>${esc(cat ? getCategoryDisplayName(cat) : '—')}</td>
-      <td><input type="color" value="${esc(f.color || '#38bdf8')}" onchange="updateFolderColor('${esc(f.id)}', this.value)" /></td>
-      <td>${count} file(s)</td>
-      <td>
-        <button class="btn btn-sm" onclick="renameFolder('${esc(f.id)}')">Rename</button>
-        <button class="btn btn-sm btn-danger-outline" onclick="deleteFolder('${esc(f.id)}')">Delete</button>
-      </td>
-    </tr>`;
-  }).join('') || '<tr><td colspan="5" style="color:var(--text-muted)">No custom folders created yet.</td></tr>';
-}
-window.updateFolderColor = (id, color) => {
-  const f = state.folders.find(x => x.id === id);
-  if (f) { f.color = color; saveState(true); renderSidebar(); }
-};
-window.renameFolder = (id) => {
-  const f = state.folders.find(x => x.id === id);
-  if (!f) return;
-  const n = prompt('Rename folder:', f.name);
-  if (n && n.trim()) { f.name = n.trim(); saveState(); fillCategoryAndFolderSelects(); renderFoldersTable(); renderSidebar(); }
-};
-window.deleteFolder = (id) => {
-  const f = state.folders.find(x => x.id === id);
-  if (!f) return;
-  const count = localFiles.filter(x => x.folderId === id).length;
-  confirmDelete('Delete Folder', `Delete folder "${f.name}"? ${count ? count + ' file(s) inside will be moved to category root.' : ''}`, async () => {
-    for (const file of localFiles) {
-      if (file.folderId === id) { file.folderId = ''; await TRDB.putFile(file); }
-    }
-    state.folders = state.folders.filter(x => x.id !== id);
-    saveState();
-    fillCategoryAndFolderSelects();
-    renderFoldersTable();
-    renderSidebar();
-  });
-};
-
-/* ---------- 7. SAVE & BACKUP ---------- */
-function renderStorageStats() {
-  const el = document.getElementById('storageStatsBox');
-  if (!el) return;
-  const totalBytes = localFiles.reduce((a, b) => a + (b.size || 0), 0);
-  el.innerHTML = `
-    <p><strong>LocalStorage Preferences:</strong> ~${formatBytes((localStorage.getItem(STORAGE_KEY) || '').length)}</p>
-    <p><strong>IndexedDB Uploaded Files:</strong> ${localFiles.length} file(s) (${formatBytes(totalBytes)})</p>
-    <p><strong>Personal Notes:</strong> ${notes.length} note(s)</p>
-  `;
-}
-window.exportSettingsJSON = () => {
-  const payload = { exportedAt: new Date().toISOString(), app: 'TECH RESCUE', state, notes };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `tech-rescue-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  toast('Settings & notes backup exported.', 'success');
-};
-window.importSettingsJSON = (input) => {
-  const f = input.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = async (e) => {
-    try {
-      const data = JSON.parse(e.target.result);
-      if (data.state) state = deepMerge(DEFAULT_STATE, data.state);
-      if (Array.isArray(data.notes)) {
-        for (const n of data.notes) await TRDB.putNote(n);
-        notes = await TRDB.getAllNotes();
-      }
-      saveState();
-      applyTheme(state.theme, true);
-      applyBranding();
-      applyProfileUI();
-      populateAllSettingsForms();
-      renderSidebar();
-      renderHome();
-      toast('Backup imported successfully!', 'success');
-    } catch (err) {
-      toast('Invalid backup JSON: ' + err.message, 'error');
-    }
-  };
-  r.readAsText(f);
-};
-window.resetAllToDefaults = () => {
-  confirmDelete('Reset All Settings', 'Reset profile, branding, shortcuts, and dashboard editor to defaults? Local uploaded files remain untouched unless deleted in Delete Management.', () => {
-    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    saveState();
-    location.reload();
-  });
-};
-
-/* ---------- 8. DELETE MANAGEMENT ---------- */
-function renderDeleteCenter() {
-  const el = document.getElementById('deleteCenterList');
-  if (!el) return;
-  let html = '';
-  html += `<div class="surface-card"><strong>Local Uploaded Files (${localFiles.length})</strong><div style="margin-top:8px;" class="flex-row">` +
-    (localFiles.map(f => `<button class="btn btn-sm btn-danger-outline" onclick="promptDeleteLocalFile('${esc(f.id)}')">Delete ${esc(f.name)}</button>`).join('') || '<span style="color:var(--text-muted)">None</span>') +
-    `</div></div>`;
-  html += `<div class="surface-card"><strong>Favorites (${state.favorites.length})</strong>
-    <div style="margin-top:8px;"><button class="btn btn-sm btn-danger-outline" onclick="confirmDelete('Clear Favorites','Remove all saved favorites?',()=>{state.favorites=[];saveState();renderDeleteCenter();renderHome();})">Clear All Favorites</button></div></div>`;
-  html += `<div class="surface-card"><strong>Repository Files (${manifest.lessons.length})</strong>
-    <p style="font-size:12.5px;color:var(--text-secondary);margin-top:6px;">Files committed to the GitHub repository cannot be deleted from browser storage. To remove them permanently, delete them in your GitHub repository and redeploy GitHub Pages.</p></div>`;
-  el.innerHTML = html;
-}
-
-/* ---------- 9. NOTE PAD ---------- */
-function renderNotesView(mode) {
-  const prefix = mode === 'settings' ? 'stNote' : 'note';
-  const listEl = document.getElementById(prefix + 'List');
-  if (!listEl) return;
-  const searchVal = (document.getElementById(prefix + 'Search')?.value || '').toLowerCase();
-  const filtered = notes.filter(n => !searchVal || (n.title || '').toLowerCase().includes(searchVal) || (n.content || '').toLowerCase().includes(searchVal));
-  listEl.innerHTML = filtered.map(n => `
-    <div class="note-item ${n.id === activeNoteId ? 'active' : ''}" onclick="selectNote('${esc(n.id)}','${mode}')">
-      <div style="font-weight:700;font-size:13px;">${esc(n.title || 'Untitled Note')}</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${new Date(n.updatedAt).toLocaleString()}</div>
-    </div>`).join('') || '<div style="padding:14px;color:var(--text-muted);font-size:12.5px;">No notes yet. Click "+ New Note".</div>';
-}
-window.selectNote = (id, mode) => {
-  activeNoteId = id;
-  const n = notes.find(x => x.id === id);
-  if (!n) return;
-  const p = mode === 'settings' ? 'stNote' : 'note';
-  document.getElementById(p + 'Title').value = n.title || '';
-  document.getElementById(p + 'Editor').innerHTML = n.content || '';
-  if (document.getElementById(p + 'CategorySelect')) document.getElementById(p + 'CategorySelect').value = n.categoryId || '';
-  if (document.getElementById(p + 'FolderSelect')) document.getElementById(p + 'FolderSelect').value = n.folderId || '';
-  if (document.getElementById(p + 'LessonSelect')) document.getElementById(p + 'LessonSelect').value = n.lessonId || '';
-  renderNotesView(mode);
-};
-window.createNewNote = async (mode) => {
-  const n = { id: 'note_' + Date.now(), title: 'New Note', content: '', categoryId: '', folderId: '', lessonId: '', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
-  notes.unshift(n);
-  await TRDB.putNote(n);
-  selectNote(n.id, mode);
-  renderHome();
-};
-window.saveCurrentNote = async (mode) => {
-  if (!activeNoteId) await createNewNote(mode);
-  const p = mode === 'settings' ? 'stNote' : 'note';
-  const n = notes.find(x => x.id === activeNoteId);
-  if (!n) return;
-  n.title = document.getElementById(p + 'Title').value.trim() || 'Untitled Note';
-  n.content = document.getElementById(p + 'Editor').innerHTML;
-  n.categoryId = document.getElementById(p + 'CategorySelect')?.value || '';
-  n.folderId = document.getElementById(p + 'FolderSelect')?.value || '';
-  n.lessonId = document.getElementById(p + 'LessonSelect')?.value || '';
-  n.updatedAt = new Date().toISOString();
-  await TRDB.putNote(n);
-  renderNotesView(mode);
-  toast('Note saved to IndexedDB.', 'success');
-};
-window.deleteCurrentNote = (mode) => {
-  if (!activeNoteId) return;
-  const n = notes.find(x => x.id === activeNoteId);
-  confirmDelete('Delete Note', `Delete note "${n ? n.title : ''}"?`, async () => {
-    await TRDB.deleteNote(activeNoteId);
-    notes = notes.filter(x => x.id !== activeNoteId);
-    activeNoteId = null;
-    renderNotesView(mode);
-    renderHome();
-    toast('Note deleted.', 'success');
-  });
-};
-window.exportNoteTxt = (mode) => {
-  const n = notes.find(x => x.id === activeNoteId);
-  if (!n) return;
-  const tmp = document.createElement('div');
-  tmp.innerHTML = n.content;
-  const text = `${n.title}\n\n${tmp.textContent || tmp.innerText || ''}`;
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-  a.download = `${(n.title || 'note').replace(/[^a-z0-9_-]/gi, '_')}.txt`;
-  a.click();
-};
-window.formatNote = (cmd, val = null) => { document.execCommand(cmd, false, val); };
-
-document.addEventListener('DOMContentLoaded', init);
+    if
