@@ -363,7 +363,13 @@ function renderHome(previewOverride = null) {
       <span class="badge ${c.source === 'repo' ? 'badge-repo' : 'badge-local'}">${c.source === 'repo' ? 'GitHub Repo' : 'Custom Category'}</span>
     </div>`;
   }).join('');
+
+  const bannerImg = document.querySelector('#homeTopBanner img');
+  if (bannerImg && !bannerImg.getAttribute('src')) {
+    bannerImg.src = 'assets/dashboard-banner.jpg';
+  }
 }
+
 
 function lessonCardHtml(l) {
   return `<div class="card" onclick="openLesson('${esc(l.id)}')">
