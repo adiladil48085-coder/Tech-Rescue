@@ -66,6 +66,14 @@
       "color": "#10b981",
       "icon": "\ud83d\udcc1",
       "source": "repo"
+    },
+    {
+      "id": "cat_9",
+      "name": "Test File",
+      "displayName": "Test File",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
     }
   ],
   "lessons": [
@@ -264,6 +272,17 @@
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/Qualcomm Power IC Interactive Smartboard.html",
       "size": 84337,
+      "type": "text/html",
+      "source": "repo"
+    },
+    {
+      "id": "repo_9_1",
+      "title": "Tech Rescue \u2014 SPI Communication Protocol Smartboard",
+      "filename": "Tech Rescue \u2014 SPI Communication Protocol Smartboard.html",
+      "categoryId": "cat_9",
+      "categoryName": "Test File",
+      "path": "Tech Rescue/Test File/Tech Rescue \u2014 SPI Communication Protocol Smartboard.html",
+      "size": 74279,
       "type": "text/html",
       "source": "repo"
     }
