@@ -323,9 +323,31 @@
               <div class="settings-panel" id="panel-folders">
                 <div class="panel-header">
                   <h3>6. Folder Creation & Management</h3>
-                  <p>Create custom folders with accent colors that persist across all five global themes.</p>
+                  <p>Create custom categories and folders with accent colors that persist across all five global themes.</p>
                 </div>
+
+                <!-- NEW: CREATE CUSTOM CATEGORY -->
                 <div class="surface-card">
+                  <h4 style="margin-bottom:10px;">Create New Category</h4>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Category Name</label>
+                      <input class="form-control" id="customCatNameInput" placeholder="e.g. SENSOR SECTION" />
+                    </div>
+                    <div class="form-group">
+                      <label>Color</label>
+                      <input class="form-control" id="customCatColorInput" type="color" value="#ec4899" style="height:40px;padding:4px;" />
+                    </div>
+                    <div class="form-group">
+                      <label>Icon (Emoji)</label>
+                      <input class="form-control" id="customCatIconInput" value="🧭" />
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" onclick="createCustomCategory()">+ Create Category</button>
+                </div>
+
+                <div class="surface-card">
+                  <h4 style="margin-bottom:10px;">Create New Folder</h4>
                   <div class="form-grid">
                     <div class="form-group"><label>Folder Name</label><input class="form-control" id="folderNameInput" placeholder="e.g. USB-C Diagnostics" /></div>
                     <div class="form-group"><label>Category</label><select class="form-control" id="folderCategorySelect"></select></div>
@@ -438,5 +460,37 @@
 
   <script src="assets/js/db.js"></script>
   <script src="assets/js/app.js"></script>
+  <script>
+    // Custom Category creator (bridges with app.js state & helpers)
+    window.createCustomCategory = function () {
+      const nameEl = document.getElementById('customCatNameInput');
+      const colorEl = document.getElementById('customCatColorInput');
+      const iconEl = document.getElementById('customCatIconInput');
+      const name = (nameEl && nameEl.value || '').trim();
+      if (!name) {
+        if (typeof toast === 'function') toast('Category name is required.', 'error');
+        return;
+      }
+      if (typeof state === 'undefined') return;
+      state.customCategories = state.customCategories || [];
+      const newCat = {
+        id: 'custom_cat_' + Date.now(),
+        name: name,
+        displayName: name,
+        color: (colorEl && colorEl.value) || '#ec4899',
+        icon: (iconEl && iconEl.value.trim()) || '📁',
+        source: 'local'
+      };
+      state.customCategories.push(newCat);
+      state.expandedCategories = state.expandedCategories || {};
+      state.expandedCategories[newCat.id] = true;
+      if (nameEl) nameEl.value = '';
+      if (typeof saveState === 'function') saveState();
+      if (typeof fillCategoryAndFolderSelects === 'function') fillCategoryAndFolderSelects();
+      if (typeof renderSidebar === 'function') renderSidebar();
+      if (typeof renderHome === 'function') renderHome();
+      if (typeof toast === 'function') toast('New category created!', 'success');
+    };
+  </script>
 </body>
 </html>
