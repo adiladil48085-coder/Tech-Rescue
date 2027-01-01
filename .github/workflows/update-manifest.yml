@@ -1,0 +1,67 @@
+name: Update Manifest
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Tech Rescue/**'
+      - 'Challan/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate manifest.json
+        run: |
+          python3 - <<'EOF'
+          import os, json
+          cat_colors = {
+            "CHARGING SECTION": "#f59e0b",
+            "COMMUNICATION PROTOCOL": "#3b82f6",
+            "LCD BACKLIGHT SECTION": "#eab308",
+            "LCD GRAPHIC SECTION": "#06b6d4",
+            "NETWORK SECTION": "#8b5cf6",
+            "ON - OFF SECTION": "#ef4444",
+            "POWER SECTION": "#10b981",
+            "Challan": "#f97316"
+          }
+          categories, lessons = [], []
+          roots = ["Tech Rescue", "Challan"]
+          cidx = 1
+          for r in roots:
+            if not os.path.isdir(r):
+              continue
+            if r == "Challan":
+              cat_id = f"cat_{cidx}"
+              categories.append({"id": cat_id, "name": "Challan", "displayName": "Challan", "color": cat_colors["Challan"], "icon": "🧾", "source": "repo"})
+              for fidx, fname in enumerate(sorted(os.listdir(r))):
+                fp = os.path.join(r, fname)
+                if os.path.isfile(fp) and fname.lower().endswith((".html", ".htm")):
+                  lessons.append({"id": f"repo_{cidx}_{fidx+1}", "title": os.path.splitext(fname)[0], "filename": fname, "categoryId": cat_id, "categoryName": "Challan", "path": fp.replace("\\", "/"), "size": os.path.getsize(fp), "type": "text/html", "source": "repo"})
+              cidx += 1
+            else:
+              for cat_name in sorted(os.listdir(r)):
+                cp = os.path.join(r, cat_name)
+                if not os.path.isdir(cp):
+                  continue
+                cat_id = f"cat_{cidx}"
+                categories.append({"id": cat_id, "name": cat_name, "displayName": cat_name, "color": cat_colors.get(cat_name, "#6366f1"), "icon": "📁", "source": "repo"})
+                for fidx, fname in enumerate(sorted(os.listdir(cp))):
+                  fp = os.path.join(cp, fname)
+                  if os.path.isfile(fp) and fname.lower().endswith((".html", ".htm")):
+                    lessons.append({"id": f"repo_{cidx}_{fidx+1}", "title": os.path.splitext(fname)[0], "filename": fname, "categoryId": cat_id, "categoryName": cat_name, "path": fp.replace("\\", "/"), "size": os.path.getsize(fp), "type": "text/html", "source": "repo"})
+                cidx += 1
+          os.makedirs("data", exist_ok=True)
+          with open("data/manifest.json", "w", encoding="utf-8") as f:
+            json.dump({"appName": "TECH RESCUE", "appSubtitle": "Desktop Teaching Dashboard", "version": "2.0.0", "categories": categories, "lessons": lessons}, f, indent=2)
+          EOF
+      - name: Commit manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json
+          git diff --staged --quiet || (git commit -m "Auto-update manifest.json" && git push)
