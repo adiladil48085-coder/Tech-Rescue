@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECH RESCUE – Desktop Teaching Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- FIXED COLLAPSIBLE SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo-wrap" id="sidebarLogoWrap">TR</div>
+        <div class="brand-text hide-collapsed">
+          <h1 id="sidebarAppName">TECH RESCUE</h1>
+          <p id="sidebarAppSub">Desktop Teaching Dashboard</p>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="sidebar-section-label hide-collapsed">Navigation</div>
+        <button class="nav-item active" data-view="home"><span>🏠</span><span class="hide-collapsed">Dashboard Home</span></button>
+        <button class="nav-item" data-view="notes"><span>📝</span><span class="hide-collapsed">Note Pad</span></button>
+        <button class="nav-item" data-view="settings"><span>⚙️</span><span class="hide-collapsed">Settings (9 Modules)</span></button>
+
+        <div class="sidebar-section-label hide-collapsed">Categories & Lessons</div>
+        <div id="sidebarCategories"></div>
+      </div>
+
+      <div class="sidebar-profile" id="sidebarProfile" title="Open Personal Profile">
+        <div class="avatar" id="sidebarAvatar">I</div>
+        <div class="hide-collapsed" style="overflow:hidden;">
+          <div id="sidebarProfileName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Instructor</div>
+          <div id="sidebarProfileRole" style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hardware Diagnostics Trainer</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-btn" id="btnToggleSidebar" title="Collapse/Expand Sidebar (Ctrl+B)">☰</button>
+        <div class="search-trigger" id="btnOpenSearch">
+          <span>🔍 Search lessons, folders, notes...</span>
+          <span class="kbd">Ctrl+K</span>
+        </div>
+        <div class="topbar-right">
+          <select class="theme-select" id="themeSelect" title="Global Color Theme">
+            <option value="midnight">Midnight Dark</option>
+            <option value="slate">Slate Blue</option>
+            <option value="light">Light Studio</option>
+            <option value="warm">Warm Paper</option>
+            <option value="contrast">High Contrast TV</option>
+          </select>
+          <button class="icon-btn" id="btnFullscreen" title="Fullscreen">⛶</button>
+        </div>
+      </header>
+
+      <div class="view-container">
+        <!-- HOME VIEW -->
+        <section class="view active" id="view-home">
+          <div class="home-inner">
+            <div class="hero-card">
+              <div>
+                <h2 id="homeWelcomeHeading">Welcome to Tech Rescue Dashboard</h2>
+                <p id="homeWelcomeDesc">Select any interactive smartboard lesson from the sidebar or browse your hardware repair categories below.</p>
+                <p id="homeMainText" style="margin-top:8px;font-size:13px;color:var(--text-muted);"></p>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" onclick="switchView('settings');switchSettingsTab('files')">+ Upload Files</button>
+                <button class="btn" onclick="switchView('notes')">Open Note Pad</button>
+              </div>
+            </div>
+
+            <div id="homeStatsSection" class="stats-grid">
+              <div class="stat-card"><div class="stat-val" id="statRepoCount">18</div><div class="stat-lbl">GitHub Repo Lessons</div></div>
+              <div class="stat-card"><div class="stat-val" id="statLocalCount">0</div><div class="stat-lbl">Local Uploaded Files</div></div>
+              <div class="stat-card"><div class="stat-val" id="statCatCount">7</div><div class="stat-lbl">Categories</div></div>
+              <div class="stat-card"><div class="stat-val" id="statFolderCount">0</div><div class="stat-lbl">Custom Folders</div></div>
+              <div class="stat-card"><div class="stat-val" id="statNoteCount">0</div><div class="stat-lbl">Personal Notes</div></div>
+            </div>
+
+            <div id="homeFavSection">
+              <div class="section-header"><h3 id="homeFavTitle">Favorite Lessons</h3></div>
+              <div class="cards-grid" id="homeFavGrid"></div>
+            </div>
+
+            <div id="homeRecentSection">
+              <div class="section-header"><h3 id="homeRecentTitle">Recently Opened</h3></div>
+              <div class="cards-grid" id="homeRecentGrid"></div>
+            </div>
+
+            <div id="homeCatSection">
+              <div class="section-header"><h3 id="homeCatTitle">Lesson Categories</h3></div>
+              <div class="cards-grid" id="homeCatGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEWER VIEW -->
+        <section class="view viewer-view" id="view-viewer">
+          <div class="viewer-toolbar">
+            <button class="btn btn-sm" id="btnPrevLesson">← Prev</button>
+            <button class="btn btn-sm" id="btnNextLesson">Next →</button>
+            <div class="viewer-title" id="viewerTitle">Lesson Viewer</div>
+            <span class="badge badge-repo" id="viewerSourceBadge">GitHub Repo</span>
+            <button class="btn btn-sm" id="btnReloadLesson">↻ Reload</button>
+            <button class="btn btn-sm" id="btnToggleFav">☆ Favorite</button>
+            <button class="btn btn-sm" id="btnTVMode">📺 TV Mode</button>
+          </div>
+          <div class="viewer-frame-wrap">
+            <iframe class="viewer-frame" id="viewerFrame" title="Lesson Content"></iframe>
+          </div>
+        </section>
+
+        <!-- STANDALONE NOTE PAD VIEW -->
+        <section class="view" id="view-notes">
+          <div class="home-inner">
+            <div class="panel-header">
+              <h3>Note Pad</h3>
+              <p>Create, format, categorize, and export personal teaching notes. Stored persistently in IndexedDB.</p>
+            </div>
+            <div class="notes-layout">
+              <div>
+                <div class="flex-row" style="margin-bottom:8px;">
+                  <button class="btn btn-primary btn-sm" onclick="createNewNote('standalone')">+ New Note</button>
+                  <input type="text" class="form-control" id="noteSearch" placeholder="Search notes..." oninput="renderNotesView('standalone')" style="flex:1;padding:6px 10px;" />
+                </div>
+                <div class="notes-list" id="noteList"></div>
+              </div>
+              <div class="surface-card">
+                <div class="form-grid">
+                  <div class="form-group"><label>Note Title</label><input class="form-control" id="noteTitle" placeholder="Enter note title..." /></div>
+                  <div class="form-group"><label>Category</label><select class="form-control" id="noteCategorySelect"></select></div>
+                  <div class="form-group"><label>Folder</label><select class="form-control" id="noteFolderSelect"></select></div>
+                  <div class="form-group"><label>Associated Lesson</label><select class="form-control" id="noteLessonSelect"></select></div>
+                </div>
+                <div class="note-toolbar">
+                  <button class="btn btn-sm" onclick="formatNote('bold')"><b>B</b></button>
+                  <button class="btn btn-sm" onclick="formatNote('italic')"><i>I</i></button>
+                  <button class="btn btn-sm" onclick="formatNote('formatBlock','H3')">H</button>
+                  <button class="btn btn-sm" onclick="formatNote('insertUnorderedList')">• List</button>
+                  <button class="btn btn-sm" onclick="formatNote('insertOrderedList')">1. List</button>
+                </div>
+                <div class="note-editor-area" id="noteEditor" contenteditable="true"></div>
+                <div class="flex-row" style="margin-top:12px;">
+                  <button class="btn btn-primary" onclick="saveCurrentNote('standalone')">Save Note</button>
+                  <button class="btn" onclick="exportNoteTxt('standalone')">Export TXT</button>
+                  <button class="btn btn-danger-outline" onclick="deleteCurrentNote('standalone')">Delete Note</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW (9 UNIFIED MODULES) -->
+        <section class="view" id="view-settings">
+          <div class="settings-shell">
+            <nav class="settings-nav">
+              <h2>Settings</h2>
+              <button class="settings-tab active" data-tab="profile">1. Personal Profile</button>
+              <button class="settings-tab" data-tab="shortcuts">2. Keyboard Shortcuts</button>
+              <button class="settings-tab" data-tab="editor">3. Dashboard Editor</button>
+              <button class="settings-tab" data-tab="branding">4. Web App Branding</button>
+              <button class="settings-tab" data-tab="files">5. File Manager</button>
+              <button class="settings-tab" data-tab="folders">6. Folder Management</button>
+              <button class="settings-tab" data-tab="backup">7. Save & Backup</button>
+              <button class="settings-tab" data-tab="delete">8. Delete Management</button>
+              <button class="settings-tab" data-tab="notes">9. Note Pad</button>
+            </nav>
+
+            <div class="settings-content">
+              <!-- 1. PROFILE -->
+              <div class="settings-panel active" id="panel-profile">
+                <div class="panel-header">
+                  <h3>1. Personal Profile</h3>
+                  <p>Stored privately in your browser only. Not exposed publicly.</p>
+                </div>
+                <div class="surface-card flex-row">
+                  <div class="profile-preview" id="profilePicPreview">I</div>
+                  <div>
+                    <input type="file" accept="image/*" id="profilePicInput" style="display:none" onchange="handleProfilePicUpload(this)" />
+                    <button class="btn btn-primary btn-sm" onclick="document.getElementById('profilePicInput').click()">Upload Picture</button>
+                    <button class="btn btn-sm btn-danger-outline" onclick="removeProfilePic()">Remove</button>
+                  </div>
+                </div>
+                <div class="surface-card">
+                  <div class="form-grid">
+                    <div class="form-group"><label>Display Name</label><input class="form-control" id="profDisplayName" /></div>
+                    <div class="form-group"><label>Full Name</label><input class="form-control" id="profFullName" /></div>
+                    <div class="form-group"><label>Phone Number</label><input class="form-control" id="profPhone" /></div>
+                    <div class="form-group"><label>Email Address</label><input class="form-control" id="profEmail" type="email" /></div>
+                    <div class="form-group"><label>Professional Designation</label><input class="form-control" id="profDesignation" /></div>
+                    <div class="form-group"><label>Additional Info</label><input class="form-control" id="profAdditional" /></div>
+                  </div>
+                  <div class="form-group"><label>Personal Description</label><textarea class="form-control" id="profDescription"></textarea></div>
+                  <button class="btn btn-primary" onclick="saveProfileForm()">Save Profile</button>
+                </div>
+              </div>
+
+              <!-- 2. SHORTCUTS -->
+              <div class="settings-panel" id="panel-shortcuts">
+                <div class="panel-header">
+                  <h3>2. Keyboard Shortcut Management</h3>
+                  <p>Customize shortcuts with conflict detection. Disabled while typing in inputs.</p>
+                </div>
+                <div class="surface-card">
+                  <input type="hidden" id="scEditId" />
+                  <div class="form-grid">
+                    <div class="form-group"><label>Shortcut Label</label><input class="form-control" id="scLabel" placeholder="e.g. Open Notes" /></div>
+                    <div class="form-group"><label>Key Combination</label><input class="form-control" id="scKeys" placeholder="e.g. Ctrl+Shift+N" /></div>
+                    <div class="form-group"><label>Action</label>
+                      <select class="form-control" id="scAction">
+                        <option value="home">Dashboard Home</option>
+                        <option value="search">Global Search</option>
+                        <option value="sidebar">Collapse Sidebar</option>
+                        <option value="reload">Reload Content</option>
+                        <option value="prev">Previous Page</option>
+                        <option value="next">Next Page</option>
+                        <option value="exit_tv">Exit Presentation</option>
+                        <option value="notes">Open Note Pad</option>
+                        <option value="settings">Open Settings</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="flex-row">
+                    <button class="btn btn-primary" onclick="saveShortcutForm()">Save Shortcut</button>
+                    <button class="btn" onclick="resetDefaultShortcuts()">Restore Defaults</button>
+                  </div>
+                </div>
+                <div class="surface-card">
+                  <table class="data-table">
+                    <thead><tr><th>Action</th><th>Shortcut</th><th>Command</th><th>Manage</th></tr></thead>
+                    <tbody id="shortcutsTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 3. DASHBOARD EDITOR -->
+              <div class="settings-panel" id="panel-editor">
+                <div class="panel-header">
+                  <h3>3. Dashboard Home Page Editor</h3>
+                  <p>Customize headings, text, and section visibility without editing original HTML files.</p>
+                </div>
+                <div class="surface-card">
+                  <div class="form-group"><label>Dashboard Title</label><input class="form-control" id="dhTitle" /></div>
+                  <div class="form-group"><label>Welcome Heading</label><input class="form-control" id="dhWelcomeHeading" /></div>
+                  <div class="form-group"><label>Welcome Description</label><textarea class="form-control" id="dhWelcomeDesc"></textarea></div>
+                  <div class="form-group"><label>Main Dashboard Text</label><textarea class="form-control" id="dhMainText"></textarea></div>
+                  <div class="flex-row" style="margin:12px 0;">
+                    <label><input type="checkbox" id="dhVisStats" /> Show Quick Stats</label>
+                    <label><input type="checkbox" id="dhVisFav" /> Show Favorites</label>
+                    <label><input type="checkbox" id="dhVisRecent" /> Show Recently Opened</label>
+                    <label><input type="checkbox" id="dhVisCat" /> Show Categories</label>
+                  </div>
+                  <div class="flex-row">
+                    <button class="btn btn-primary" onclick="saveDashboardEditor()">Save Changes</button>
+                    <button class="btn" onclick="resetDashboardEditor()">Reset to Default</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. BRANDING -->
+              <div class="settings-panel" id="panel-branding">
+                <div class="panel-header">
+                  <h3>4. Web App Profile / Branding</h3>
+                  <p>Separate from your personal profile. Updates Sidebar, Page Title, and Favicon.</p>
+                </div>
+                <div class="surface-card flex-row">
+                  <div class="profile-preview" id="brandLogoPreview" style="border-radius:12px;">TR</div>
+                  <div>
+                    <input type="file" accept="image/*" id="brandLogoInput" style="display:none" onchange="handleLogoUpload(this)" />
+                    <input type="file" accept="image/*" id="brandFaviconInput" style="display:none" onchange="handleFaviconUpload(this)" />
+                    <button class="btn btn-primary btn-sm" onclick="document.getElementById('brandLogoInput').click()">Upload Logo</button>
+                    <button class="btn btn-sm" onclick="document.getElementById('brandFaviconInput').click()">Upload Favicon</button>
+                  </div>
+                </div>
+                <div class="surface-card">
+                  <div class="form-grid">
+                    <div class="form-group"><label>Application Name</label><input class="form-control" id="brandAppName" /></div>
+                    <div class="form-group"><label>Application Subtitle</label><input class="form-control" id="brandAppSubtitle" /></div>
+                    <div class="form-group"><label>Branding Text</label><input class="form-control" id="brandText" /></div>
+                    <div class="form-group"><label>Logo Size (px)</label><input class="form-control" id="brandLogoSize" type="number" min="24" max="64" /></div>
+                  </div>
+                  <div class="flex-row">
+                    <button class="btn btn-primary" onclick="saveBrandingForm()">Save Branding</button>
+                    <button class="btn" onclick="resetBranding()">Reset to Default Branding</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. FILE MANAGER -->
+              <div class="settings-panel" id="panel-files">
+                <div class="panel-header">
+                  <h3>5. File Upload & Download Manager</h3>
+                  <p>Upload HTML, PDF, Office docs, images, ZIP, and more into local IndexedDB storage.</p>
+                </div>
+                <div class="notice">
+                  <strong>Storage Note:</strong> GitHub Pages is static hosting and cannot write uploaded files directly to your repository. Uploaded files are stored persistently in your browser's <strong>IndexedDB</strong> and clearly labeled <em>Local</em> vs <em>GitHub Repo</em>.
+                </div>
+                <div class="surface-card">
+                  <div class="form-grid">
+                    <div class="form-group"><label>Target Category</label><select class="form-control" id="uploadCategorySelect"></select></div>
+                    <div class="form-group"><label>Target Folder</label><select class="form-control" id="uploadFolderSelect"></select></div>
+                  </div>
+                  <div class="dropzone" id="fileDropzone">
+                    <p><strong>Drag & drop files here</strong> or click to browse your PC</p>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">Supports HTML, PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, TXT, PNG, JPG, SVG, GIF, WEBP, ZIP</p>
+                    <div class="progress-bar"><div class="progress-fill" id="uploadProgressFill"></div></div>
+                  </div>
+                  <input type="file" id="fileInputPicker" multiple style="display:none" />
+                </div>
+                <div class="surface-card" style="overflow-x:auto;">
+                  <table class="data-table">
+                    <thead><tr><th>File Name</th><th>Category</th><th>Size</th><th>Date</th><th>Actions</th></tr></thead>
+                    <tbody id="filesTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 6. FOLDER MANAGEMENT -->
+              <div class="settings-panel" id="panel-folders">
+                <div class="panel-header">
+                  <h3>6. Folder Creation & Management</h3>
+                  <p>Create custom folders with accent colors that persist across all five global themes.</p>
+                </div>
+                <div class="surface-card">
+                  <div class="form-grid">
+                    <div class="form-group"><label>Folder Name</label><input class="form-control" id="folderNameInput" placeholder="e.g. USB-C Diagnostics" /></div>
+                    <div class="form-group"><label>Category</label><select class="form-control" id="folderCategorySelect"></select></div>
+                    <div class="form-group"><label>Accent Color</label><input class="form-control" id="folderColorInput" type="color" value="#38bdf8" style="height:40px;padding:4px;" /></div>
+                    <div class="form-group"><label>Icon (Emoji)</label><input class="form-control" id="folderIconInput" value="📁" /></div>
+                  </div>
+                  <div class="form-group"><label>Description</label><input class="form-control" id="folderDescInput" placeholder="Optional description" /></div>
+                  <button class="btn btn-primary" onclick="createFolder()">+ Create Folder</button>
+                </div>
+                <div class="surface-card" style="overflow-x:auto;">
+                  <table class="data-table">
+                    <thead><tr><th>Folder</th><th>Category</th><th>Color</th><th>Files</th><th>Actions</th></tr></thead>
+                    <tbody id="foldersTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 7. SAVE & BACKUP -->
+              <div class="settings-panel" id="panel-backup">
+                <div class="panel-header">
+                  <h3>7. Save & Persistence Management</h3>
+                  <p>Browser-local data does not automatically sync across different computers or browsers.</p>
+                </div>
+                <div class="surface-card" id="storageStatsBox"></div>
+                <div class="surface-card flex-row">
+                  <button class="btn btn-primary" onclick="saveState()">Save Current State</button>
+                  <button class="btn" onclick="exportSettingsJSON()">Export Settings & Notes (JSON)</button>
+                  <input type="file" accept=".json" id="importJsonInput" style="display:none" onchange="importSettingsJSON(this)" />
+                  <button class="btn" onclick="document.getElementById('importJsonInput').click()">Import Backup (JSON)</button>
+                  <button class="btn btn-danger-outline" onclick="resetAllToDefaults()">Reset All to Default</button>
+                </div>
+              </div>
+
+              <!-- 8. DELETE MANAGEMENT -->
+              <div class="settings-panel" id="panel-delete">
+                <div class="panel-header">
+                  <h3>8. Delete Management</h3>
+                  <p>All deletions require confirmation. Repository files cannot be removed from browser storage.</p>
+                </div>
+                <div id="deleteCenterList"></div>
+              </div>
+
+              <!-- 9. NOTE PAD (SETTINGS TAB) -->
+              <div class="settings-panel" id="panel-notes">
+                <div class="panel-header">
+                  <h3>9. Note Pad</h3>
+                  <p>Same persistent IndexedDB notes accessible from the main sidebar.</p>
+                </div>
+                <div class="notes-layout">
+                  <div>
+                    <div class="flex-row" style="margin-bottom:8px;">
+                      <button class="btn btn-primary btn-sm" onclick="createNewNote('settings')">+ New Note</button>
+                      <input type="text" class="form-control" id="stNoteSearch" placeholder="Search..." oninput="renderNotesView('settings')" style="flex:1;padding:6px 10px;" />
+                    </div>
+                    <div class="notes-list" id="stNoteList"></div>
+                  </div>
+                  <div class="surface-card">
+                    <div class="form-grid">
+                      <div class="form-group"><label>Note Title</label><input class="form-control" id="stNoteTitle" /></div>
+                      <div class="form-group"><label>Category</label><select class="form-control" id="stNoteCategorySelect"></select></div>
+                      <div class="form-group"><label>Folder</label><select class="form-control" id="stNoteFolderSelect"></select></div>
+                      <div class="form-group"><label>Lesson</label><select class="form-control" id="stNoteLessonSelect"></select></div>
+                    </div>
+                    <div class="note-toolbar">
+                      <button class="btn btn-sm" onclick="formatNote('bold')"><b>B</b></button>
+                      <button class="btn btn-sm" onclick="formatNote('italic')"><i>I</i></button>
+                      <button class="btn btn-sm" onclick="formatNote('formatBlock','H3')">H</button>
+                      <button class="btn btn-sm" onclick="formatNote('insertUnorderedList')">• List</button>
+                      <button class="btn btn-sm" onclick="formatNote('insertOrderedList')">1. List</button>
+                    </div>
+                    <div class="note-editor-area" id="stNoteEditor" contenteditable="true"></div>
+                    <div class="flex-row" style="margin-top:12px;">
+                      <button class="btn btn-primary" onclick="saveCurrentNote('settings')">Save Note</button>
+                      <button class="btn" onclick="exportNoteTxt('settings')">Export TXT</button>
+                      <button class="btn btn-danger-outline" onclick="deleteCurrentNote('settings')">Delete Note</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal-backdrop" id="searchModal" onclick="if(event.target===this)closeAllModals()">
+    <div class="modal modal-lg">
+      <div class="modal-header"><h3>Global Search</h3><button class="icon-btn" onclick="closeAllModals()">✕</button></div>
+      <input class="form-control" id="searchInput" placeholder="Search lessons, categories, local uploads, notes..." style="width:100%;margin-bottom:12px;" />
+      <div id="searchResults" style="max-height:380px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div class="modal-backdrop" id="confirmModal" onclick="if(event.target===this)closeAllModals()">
+    <div class="modal">
+      <div class="modal-header"><h3 id="confirmTitle">Confirm Action</h3><button class="icon-btn" onclick="closeAllModals()">✕</button></div>
+      <p id="confirmMessage" style="font-size:13.5px;color:var(--text-secondary);line-height:1.5;"></p>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeAllModals()">Cancel</button>
+        <button class="btn btn-danger" onclick="execConfirmedDelete()">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
