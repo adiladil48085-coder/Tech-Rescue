@@ -110,6 +110,39 @@
   ],
   "lessons": [
     {
+      "id": "repo_1_1",
+      "title": "2sc5200-2sa1943-amplifier-circuit-diagram",
+      "filename": "2sc5200-2sa1943-amplifier-circuit-diagram.jpg",
+      "categoryId": "cat_1",
+      "categoryName": "AUDIO SECTION",
+      "path": "Tech Rescue/AUDIO SECTION/2sc5200-2sa1943-amplifier-circuit-diagram.jpg",
+      "size": 50749,
+      "type": "image/jpeg",
+      "source": "repo"
+    },
+    {
+      "id": "repo_1_2",
+      "title": "4d70887386f07d03b2fb66aaf67374ec",
+      "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "categoryId": "cat_1",
+      "categoryName": "AUDIO SECTION",
+      "path": "Tech Rescue/AUDIO SECTION/4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "size": 26548,
+      "type": "image/jpeg",
+      "source": "repo"
+    },
+    {
+      "id": "repo_2_1",
+      "title": "4d70887386f07d03b2fb66aaf67374ec",
+      "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "categoryId": "cat_2",
+      "categoryName": "BLUETOOTH SECTION",
+      "path": "Tech Rescue/BLUETOOTH SECTION/4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "size": 26548,
+      "type": "image/jpeg",
+      "source": "repo"
+    },
+    {
       "id": "repo_3_1",
       "title": "BQ 25890H Charging Section Interactive Smartboard",
       "filename": "BQ 25890H Charging Section Interactive Smartboard.html",
@@ -305,6 +338,50 @@
       "path": "Tech Rescue/POWER SECTION/Qualcomm Power IC Interactive Smartboard.html",
       "size": 84337,
       "type": "text/html",
+      "source": "repo"
+    },
+    {
+      "id": "repo_10_1",
+      "title": "4d70887386f07d03b2fb66aaf67374ec",
+      "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "categoryId": "cat_10",
+      "categoryName": "SIM SECTION",
+      "path": "Tech Rescue/SIM SECTION/4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "size": 26548,
+      "type": "image/jpeg",
+      "source": "repo"
+    },
+    {
+      "id": "repo_11_1",
+      "title": "4d70887386f07d03b2fb66aaf67374ec",
+      "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "categoryId": "cat_11",
+      "categoryName": "SUB BOARD DIAGRAM",
+      "path": "Tech Rescue/SUB BOARD DIAGRAM/4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "size": 26548,
+      "type": "image/jpeg",
+      "source": "repo"
+    },
+    {
+      "id": "repo_12_1",
+      "title": "Exam Mark Sheet  ",
+      "filename": "Exam Mark Sheet  .pdf",
+      "categoryId": "cat_12",
+      "categoryName": "Test File",
+      "path": "Tech Rescue/Test File/Exam Mark Sheet  .pdf",
+      "size": 112502,
+      "type": "application/pdf",
+      "source": "repo"
+    },
+    {
+      "id": "repo_13_1",
+      "title": "4d70887386f07d03b2fb66aaf67374ec",
+      "filename": "4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "categoryId": "cat_13",
+      "categoryName": "WIFI SECTION",
+      "path": "Tech Rescue/WIFI SECTION/4d70887386f07d03b2fb66aaf67374ec.jpg",
+      "size": 26548,
+      "type": "image/jpeg",
       "source": "repo"
     }
   ]
