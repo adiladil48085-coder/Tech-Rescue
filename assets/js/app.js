@@ -209,11 +209,8 @@ function applyBranding() {
   const size = Number(b.logoSize) || 38;
   logoWrap.style.width = size + 'px';
   logoWrap.style.height = size + 'px';
-  if (appLogoData) {
-    logoWrap.innerHTML = `<img src="${appLogoData}" alt="Logo" />`;
-  } else {
-    logoWrap.textContent = 'TR';
-  }
+    const finalLogo = appLogoData || 'assets/app-logo.png';
+  logoWrap.innerHTML = `<img src="${finalLogo}" alt="Logo" onerror="this.parentElement.textContent='TR';" />`;
 
   let link = document.querySelector("link[rel~='icon']");
   if (!link) {
@@ -221,7 +218,7 @@ function applyBranding() {
     link.rel = 'icon';
     document.head.appendChild(link);
   }
-  if (appFaviconData) link.href = appFaviconData;
+  link.href = appFaviconData || 'assets/favicon.ico';
 }
 
 function applyProfileUI() {
@@ -230,13 +227,9 @@ function applyProfileUI() {
   document.getElementById('sidebarProfileName').textContent = name;
   document.getElementById('sidebarProfileRole').textContent = p.designation || 'Private Profile';
   const av = document.getElementById('sidebarAvatar');
-  if (profilePicData) {
-    av.innerHTML = `<img src="${profilePicData}" alt="Profile" />`;
-  } else {
-    av.textContent = name.charAt(0).toUpperCase();
-  }
+  const finalAvatar = profilePicData || 'assets/profile-pic.png';
+  av.innerHTML = `<img src="${finalAvatar}" alt="Profile" onerror="this.parentElement.textContent='${esc(name.charAt(0).toUpperCase())}';" />`;
 }
-
 /* ---------- Navigation & Views ---------- */
 function switchView(viewName) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
