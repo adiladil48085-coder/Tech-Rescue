@@ -202,6 +202,17 @@
     },
     {
       "id": "repo_4_1",
+      "title": "Ex 08 LCD Backlight Section ",
+      "filename": "Ex 08 LCD Backlight Section .pdf",
+      "categoryId": "cat_4",
+      "categoryName": "LCD BACKLIGHT SECTION",
+      "path": "Tech Rescue/LCD BACKLIGHT SECTION/Ex 08 LCD Backlight Section .pdf",
+      "size": 345291,
+      "type": "application/pdf",
+      "source": "repo"
+    },
+    {
+      "id": "repo_4_2",
       "title": "LCD BACKLIGHT SECTION (PMI 8952 _ 8937)",
       "filename": "LCD BACKLIGHT SECTION (PMI 8952 _ 8937).html",
       "categoryId": "cat_4",
@@ -212,7 +223,7 @@
       "source": "repo"
     },
     {
-      "id": "repo_4_2",
+      "id": "repo_4_3",
       "title": "LCD Backlight Section",
       "filename": "LCD Backlight Section.html",
       "categoryId": "cat_4",
