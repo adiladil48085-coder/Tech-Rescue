@@ -409,8 +409,18 @@ async function openLesson(id, saveHistory = true) {
   const frame = document.getElementById('viewerFrame');
   if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
 
-  if (lesson.source === 'repo') {
+if (lesson.source === 'repo') {
+  const lower = (lesson.filename || lesson.path || '').toLowerCase();
+  const isDirectPreview = lower.endsWith('.html') || lower.endsWith('.htm') || lower.endsWith('.pdf') || lower.endsWith('.png') || lower.endsWith('.jpg') || lower.endsWith('.jpeg') || lower.endsWith('.webp') || lower.endsWith('.svg') || lower.endsWith('.txt');
+  if (isDirectPreview) {
     frame.src = lesson.path;
+  } else {
+    frame.srcdoc = `<div style="font-family:sans-serif;padding:48px;text-align:center;">
+      <h2>${esc(lesson.filename || lesson.title)}</h2>
+      <p style="color:#666;margin:12px 0;">Word / Excel / PPT ഫയലുകൾ ബ്രൗസറിൽ നേരിട്ട് കാണാൻ കഴിയില്ല. താഴെ ക്ലിക്ക് ചെയ്ത് ഡൗൺലോഡ് ചെയ്യുക.</p>
+      <a href="${esc(lesson.path)}" download style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;">Download File</a>
+    </div>`;
+  }
   } else {
     const rec = await TRDB.getFile(lesson.id);
     if (!rec) { toast('Local file not found in IndexedDB.', 'error'); return; }
