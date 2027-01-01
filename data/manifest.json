@@ -2,14 +2,13 @@
   "appName": "TECH RESCUE",
   "appSubtitle": "Desktop Teaching Dashboard",
   "version": "2.0.0",
-  "generatedAt": "2026-12-31",
   "categories": [
     {
       "id": "cat_1",
       "name": "CHARGING SECTION",
       "displayName": "CHARGING SECTION",
       "color": "#f59e0b",
-      "icon": "\u26a1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -17,7 +16,7 @@
       "name": "COMMUNICATION PROTOCOL",
       "displayName": "COMMUNICATION PROTOCOL",
       "color": "#3b82f6",
-      "icon": "\ud83d\udd0c",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -25,7 +24,7 @@
       "name": "LCD BACKLIGHT SECTION",
       "displayName": "LCD BACKLIGHT SECTION",
       "color": "#eab308",
-      "icon": "\ud83d\udca1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -33,7 +32,7 @@
       "name": "LCD GRAPHIC SECTION",
       "displayName": "LCD GRAPHIC SECTION",
       "color": "#06b6d4",
-      "icon": "\ud83d\udda5\ufe0f",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
@@ -41,33 +40,33 @@
       "name": "NETWORK SECTION",
       "displayName": "NETWORK SECTION",
       "color": "#8b5cf6",
-      "icon": "\ud83d\udce1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
       "id": "cat_6",
-      "name": "ON - OFF SECTION",
-      "displayName": "ON - OFF SECTION",
-      "color": "#ef4444",
-      "icon": "\u23fb",
+      "name": "New",
+      "displayName": "New",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
       "id": "cat_7",
-      "name": "POWER SECTION",
-      "displayName": "POWER SECTION",
-      "color": "#10b981",
-      "icon": "\ud83d\udd0b",
+      "name": "ON - OFF SECTION",
+      "displayName": "ON - OFF SECTION",
+      "color": "#ef4444",
+      "icon": "\ud83d\udcc1",
       "source": "repo"
     },
     {
-  "id": "cat_8",
-  "name": "Challan",
-  "displayName": "Challan",
-  "color": "#f97316",
-  "icon": "🧾",
-  "source": "repo"
-}
+      "id": "cat_8",
+      "name": "POWER SECTION",
+      "displayName": "POWER SECTION",
+      "color": "#10b981",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    }
   ],
   "lessons": [
     {
@@ -225,10 +224,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_6_1",
+      "id": "repo_7_1",
       "title": "ON _ OFF SECTION Interactive Smartboard",
       "filename": "ON _ OFF SECTION Interactive Smartboard.html",
-      "categoryId": "cat_6",
+      "categoryId": "cat_7",
       "categoryName": "ON - OFF SECTION",
       "path": "Tech Rescue/ON - OFF SECTION/ON _ OFF SECTION Interactive Smartboard.html",
       "size": 80386,
@@ -236,10 +235,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_1",
+      "id": "repo_8_1",
       "title": "MT6358W PMIC Smartboard",
       "filename": "MT6358W PMIC Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_8",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/MT6358W PMIC Smartboard.html",
       "size": 84800,
@@ -247,10 +246,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_2",
+      "id": "repo_8_2",
       "title": "MediaTek Power IC Interactive Smartboard",
       "filename": "MediaTek Power IC Interactive Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_8",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/MediaTek Power IC Interactive Smartboard.html",
       "size": 83222,
@@ -258,10 +257,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_3",
+      "id": "repo_8_3",
       "title": "Qualcomm Power IC Interactive Smartboard",
       "filename": "Qualcomm Power IC Interactive Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_8",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/Qualcomm Power IC Interactive Smartboard.html",
       "size": 84337,
