@@ -261,7 +261,7 @@ function switchSettingsTab(tabName) {
   if (tabName === 'files') renderFilesTable();
   if (tabName === 'folders') {
     renderFoldersTable();
-    if (typeof renderCustomCategoriesList === 'function') renderCustomCategoriesList();
+    if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
   }
   if (tabName === 'delete') renderDeleteCenter();
   if (tabName === 'notes') renderNotesView('settings');
@@ -324,23 +324,7 @@ function makeLessonLink(l) {
   const btn = document.createElement('button');
   btn.className = 'lesson-link' + (currentLesson && currentLesson.id === l.id ? ' active' : '');
   btn.title = l.title + (l.source === 'local' ? ' (Local Upload)' : ' (Repository)');
-  const ext = (l.filename || '').split('.').pop().toLowerCase();
-  const icon = l.source === 'local'
-    ? '📎 '
-    : ext === 'pdf'
-      ? '📕 '
-      : ['doc', 'docx'].includes(ext)
-        ? '📘 '
-        : ['xls', 'xlsx'].includes(ext)
-          ? '📗 '
-          : ['ppt', 'pptx'].includes(ext)
-            ? '📙 '
-            : ['png', 'jpg', 'jpeg', 'svg', 'gif', 'webp'].includes(ext)
-              ? '🖼️ '
-              : ext === 'zip'
-                ? '🗜️ '
-                : '📄 ';
-  btn.textContent = icon + l.title;
+  btn.textContent = (l.source === 'local' ? '📎 ' : '📄 ') + l.title;
   btn.onclick = () => openLesson(l.id);
   return btn;
 }
@@ -404,17 +388,6 @@ window.expandAndShowCat = (catId) => {
   if (l) openLesson(l.id);
 };
 
-function renderFileFallbackCard(title, filename, url, typeLabel) {
-  return `<div style="font-family:sans-serif;padding:48px 24px;text-align:center;max-width:640px;margin:0 auto;">
-    <h2 style="margin-bottom:10px;color:#0f172a;">${esc(title)}</h2>
-    <p style="color:#475569;margin-bottom:18px;font-size:14px;">File: <strong>${esc(filename)}</strong> (${esc(typeLabel || 'File')})</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a href="${esc(url)}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;background:#0f172a;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">Open in New Tab</a>
-      <a href="${esc(url)}" download="${esc(filename)}" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">Download File</a>
-    </div>
-  </div>`;
-}
-
 /* ---------- Viewer ---------- */
 async function openLesson(id, saveHistory = true) {
   const lessons = allLessonsList();
@@ -436,32 +409,21 @@ async function openLesson(id, saveHistory = true) {
   const frame = document.getElementById('viewerFrame');
   if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
 
-  const ext = (lesson.filename || lesson.path || '').split('.').pop().toLowerCase();
-  const mime = (lesson.type || '').toLowerCase();
-
   if (lesson.source === 'repo') {
-    const encodedPath = encodeURI(lesson.path);
-    if (['html', 'htm', 'pdf', 'png', 'jpg', 'jpeg', 'svg', 'gif', 'webp', 'txt'].includes(ext)) {
-      frame.removeAttribute('srcdoc');
-      frame.src = encodedPath;
-    } else {
-      frame.removeAttribute('src');
-      frame.srcdoc = renderFileFallbackCard(lesson.title, lesson.filename || lesson.path, encodedPath, ext.toUpperCase());
-    }
+    frame.src = lesson.path;
   } else {
     const rec = await TRDB.getFile(lesson.id);
     if (!rec) { toast('Local file not found in IndexedDB.', 'error'); return; }
     const blob = new Blob([rec.data], { type: rec.type || 'application/octet-stream' });
     currentBlobUrl = URL.createObjectURL(blob);
-    if (
-      mime.includes('html') || mime.includes('pdf') || mime.startsWith('image/') || mime.startsWith('text/') ||
-      ['html', 'htm', 'pdf', 'png', 'jpg', 'jpeg', 'svg', 'gif', 'webp', 'txt'].includes(ext)
-    ) {
-      frame.removeAttribute('srcdoc');
+    if ((rec.type || '').includes('html') || (rec.type || '').includes('pdf') || (rec.type || '').startsWith('image/') || (rec.type || '').startsWith('text/')) {
       frame.src = currentBlobUrl;
     } else {
-      frame.removeAttribute('src');
-      frame.srcdoc = renderFileFallbackCard(rec.name, rec.name, currentBlobUrl, ext.toUpperCase() || rec.type || 'binary');
+      frame.srcdoc = `<div style="font-family:sans-serif;padding:48px;text-align:center;">
+        <h2>${esc(rec.name)}</h2>
+        <p style="color:#666;margin:12px 0;">Preview is not supported in browser for this format (${esc(rec.type || 'binary')}).</p>
+        <a href="${currentBlobUrl}" download="${esc(rec.name)}" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;">Download File</a>
+      </div>`;
     }
   }
   switchView('viewer');
@@ -636,7 +598,7 @@ function populateAllSettingsForms() {
   renderDashboardEditor();
   renderFilesTable();
   renderFoldersTable();
-  if (typeof renderCustomCategoriesList === 'function') renderCustomCategoriesList();
+  if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
   renderStorageStats();
   renderDeleteCenter();
   renderNotesView('settings');
@@ -652,4 +614,158 @@ function fillCategoryAndFolderSelects() {
   const folderOpts = `<option value="">(Root / No Folder)</option>` + state.folders.map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
   ['uploadFolderSelect', 'noteFolderSelect', 'stNoteFolderSelect'].forEach(id => {
     const el = document.getElementById(id);
-    if
+    if (el) el.innerHTML = folderOpts;
+  });
+  const lessonOpts = `<option value="">(None)</option>` + manifest.lessons.map(l => `<option value="${esc(l.id)}">${esc(l.title)}</option>`).join('');
+  ['noteLessonSelect', 'stNoteLessonSelect'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = lessonOpts;
+  });
+}
+
+/* ---------- 1. PROFILE MANAGEMENT ---------- */
+function renderProfilePreview() {
+  const box = document.getElementById('profilePicPreview');
+  if (profilePicData) box.innerHTML = `<img src="${profilePicData}" alt="Preview" />`;
+  else box.textContent = (state.profile.displayName || 'I').charAt(0).toUpperCase();
+}
+window.handleProfilePicUpload = (input) => {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    profilePicData = e.target.result;
+    await TRDB.setAsset('profilePic', profilePicData);
+    renderProfilePreview();
+    applyProfileUI();
+    toast('Profile picture updated.', 'success');
+  };
+  reader.readAsDataURL(file);
+};
+window.removeProfilePic = async () => {
+  profilePicData = null;
+  await TRDB.deleteAsset('profilePic');
+  renderProfilePreview();
+  applyProfileUI();
+  toast('Profile picture removed.', 'info');
+};
+window.saveProfileForm = () => {
+  state.profile = {
+    displayName: document.getElementById('profDisplayName').value.trim(),
+    fullName: document.getElementById('profFullName').value.trim(),
+    phone: document.getElementById('profPhone').value.trim(),
+    email: document.getElementById('profEmail').value.trim(),
+    designation: document.getElementById('profDesignation').value.trim(),
+    description: document.getElementById('profDescription').value.trim(),
+    additionalInfo: document.getElementById('profAdditional').value.trim()
+  };
+  saveState();
+  applyProfileUI();
+};
+
+/* ---------- 2. KEYBOARD SHORTCUTS ---------- */
+function renderShortcutsTable() {
+  const tbody = document.getElementById('shortcutsTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = (state.shortcuts || []).map((s) => `
+    <tr>
+      <td>${esc(s.label)}</td>
+      <td><span class="kbd" style="margin:0">${esc(s.keys)}</span></td>
+      <td><code>${esc(s.action)}</code></td>
+      <td>
+        <button class="btn btn-sm" onclick="editShortcut('${esc(s.id)}')">Edit</button>
+        <button class="btn btn-sm btn-danger-outline" onclick="deleteShortcut('${esc(s.id)}')">Delete</button>
+      </td>
+    </tr>`).join('');
+}
+window.saveShortcutForm = () => {
+  const label = document.getElementById('scLabel').value.trim();
+  const keys = document.getElementById('scKeys').value.trim();
+  const action = document.getElementById('scAction').value;
+  const editId = document.getElementById('scEditId').value;
+  if (!label || !keys) { toast('Please provide both label and key combination.', 'error'); return; }
+  const conflict = state.shortcuts.find(s => normalizeCombo(s.keys) === normalizeCombo(keys) && s.id !== editId);
+  if (conflict) { toast(`Conflict detected! "${keys}" is already assigned to "${conflict.label}".`, 'error'); return; }
+  if (editId) {
+    const idx = state.shortcuts.findIndex(s => s.id === editId);
+    if (idx >= 0) state.shortcuts[idx] = { id: editId, label, keys, action };
+  } else {
+    state.shortcuts.push({ id: 'sc_' + Date.now(), label, keys, action });
+  }
+  document.getElementById('scEditId').value = '';
+  document.getElementById('scLabel').value = '';
+  document.getElementById('scKeys').value = '';
+  saveState();
+  renderShortcutsTable();
+};
+window.editShortcut = (id) => {
+  const s = state.shortcuts.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('scEditId').value = s.id;
+  document.getElementById('scLabel').value = s.label;
+  document.getElementById('scKeys').value = s.keys;
+  document.getElementById('scAction').value = s.action;
+};
+window.deleteShortcut = (id) => {
+  const s = state.shortcuts.find(x => x.id === id);
+  if (!s) return;
+  confirmDelete('Delete Shortcut', `Delete shortcut "${s.label}" (${s.keys})?`, () => {
+    state.shortcuts = state.shortcuts.filter(x => x.id !== id);
+    saveState();
+    renderShortcutsTable();
+  });
+};
+window.resetDefaultShortcuts = () => {
+  state.shortcuts = JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS));
+  saveState();
+  renderShortcutsTable();
+};
+
+/* ---------- 3. DASHBOARD HOME EDITOR ---------- */
+function renderDashboardEditor() {
+  const dh = state.dashboardHome;
+  document.getElementById('dhTitle').value = dh.title || '';
+  document.getElementById('dhWelcomeHeading').value = dh.welcomeHeading || '';
+  document.getElementById('dhWelcomeDesc').value = dh.welcomeDescription || '';
+  document.getElementById('dhMainText').value = dh.mainText || '';
+  document.getElementById('dhVisStats').checked = !!dh.visibility.stats;
+  document.getElementById('dhVisFav').checked = !!dh.visibility.favorites;
+  document.getElementById('dhVisRecent').checked = !!dh.visibility.recent;
+  document.getElementById('dhVisCat').checked = !!dh.visibility.categories;
+}
+window.saveDashboardEditor = () => {
+  state.dashboardHome.title = document.getElementById('dhTitle').value.trim();
+  state.dashboardHome.welcomeHeading = document.getElementById('dhWelcomeHeading').value.trim();
+  state.dashboardHome.welcomeDescription = document.getElementById('dhWelcomeDesc').value.trim();
+  state.dashboardHome.mainText = document.getElementById('dhMainText').value.trim();
+  state.dashboardHome.visibility = {
+    stats: document.getElementById('dhVisStats').checked,
+    favorites: document.getElementById('dhVisFav').checked,
+    recent: document.getElementById('dhVisRecent').checked,
+    categories: document.getElementById('dhVisCat').checked
+  };
+  saveState();
+  renderHome();
+};
+window.resetDashboardEditor = () => {
+  state.dashboardHome = JSON.parse(JSON.stringify(DEFAULT_STATE.dashboardHome));
+  saveState();
+  renderDashboardEditor();
+  renderHome();
+};
+
+/* ---------- 4. WEB APP BRANDING ---------- */
+function renderLogoPreview() {
+  const box = document.getElementById('brandLogoPreview');
+  if (appLogoData) box.innerHTML = `<img src="${appLogoData}" alt="App Logo" />`;
+  else box.textContent = 'TR';
+}
+window.handleLogoUpload = (input) => {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = async (e) => {
+    appLogoData = e.target.result;
+    await TRDB.setAsset('appLogo', appLogoData);
+    renderLogoPreview();
+    applyBranding();
+    toast('Application logo updated.', 'success');
