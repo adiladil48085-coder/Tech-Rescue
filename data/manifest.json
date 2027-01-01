@@ -59,7 +59,15 @@
       "color": "#10b981",
       "icon": "\ud83d\udd0b",
       "source": "repo"
-    }
+    },
+    {
+  "id": "cat_8",
+  "name": "Challan",
+  "displayName": "Challan",
+  "color": "#f97316",
+  "icon": "🧾",
+  "source": "repo"
+}
   ],
   "lessons": [
     {
