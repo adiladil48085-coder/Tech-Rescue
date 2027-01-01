@@ -5,6 +5,22 @@
   "categories": [
     {
       "id": "cat_1",
+      "name": "AUDIO SECTION",
+      "displayName": "AUDIO SECTION",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    },
+    {
+      "id": "cat_2",
+      "name": "BLUETOOTH SECTION",
+      "displayName": "BLUETOOTH SECTION",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    },
+    {
+      "id": "cat_3",
       "name": "CHARGING SECTION",
       "displayName": "CHARGING SECTION",
       "color": "#f59e0b",
@@ -12,7 +28,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_2",
+      "id": "cat_4",
       "name": "COMMUNICATION PROTOCOL",
       "displayName": "COMMUNICATION PROTOCOL",
       "color": "#3b82f6",
@@ -20,7 +36,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_3",
+      "id": "cat_5",
       "name": "LCD BACKLIGHT SECTION",
       "displayName": "LCD BACKLIGHT SECTION",
       "color": "#eab308",
@@ -28,7 +44,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_4",
+      "id": "cat_6",
       "name": "LCD GRAPHIC SECTION",
       "displayName": "LCD GRAPHIC SECTION",
       "color": "#06b6d4",
@@ -36,7 +52,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_5",
+      "id": "cat_7",
       "name": "NETWORK SECTION",
       "displayName": "NETWORK SECTION",
       "color": "#8b5cf6",
@@ -44,7 +60,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_6",
+      "id": "cat_8",
       "name": "ON - OFF SECTION",
       "displayName": "ON - OFF SECTION",
       "color": "#ef4444",
@@ -52,7 +68,7 @@
       "source": "repo"
     },
     {
-      "id": "cat_7",
+      "id": "cat_9",
       "name": "POWER SECTION",
       "displayName": "POWER SECTION",
       "color": "#10b981",
@@ -60,9 +76,33 @@
       "source": "repo"
     },
     {
-      "id": "cat_8",
+      "id": "cat_10",
+      "name": "SIM SECTION",
+      "displayName": "SIM SECTION",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    },
+    {
+      "id": "cat_11",
+      "name": "SUB BOARD DIAGRAM",
+      "displayName": "SUB BOARD DIAGRAM",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    },
+    {
+      "id": "cat_12",
       "name": "Test File",
       "displayName": "Test File",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
+    },
+    {
+      "id": "cat_13",
+      "name": "WIFI SECTION",
+      "displayName": "WIFI SECTION",
       "color": "#6366f1",
       "icon": "\ud83d\udcc1",
       "source": "repo"
@@ -70,10 +110,10 @@
   ],
   "lessons": [
     {
-      "id": "repo_1_1",
+      "id": "repo_3_1",
       "title": "BQ 25890H Charging Section Interactive Smartboard",
       "filename": "BQ 25890H Charging Section Interactive Smartboard.html",
-      "categoryId": "cat_1",
+      "categoryId": "cat_3",
       "categoryName": "CHARGING SECTION",
       "path": "Tech Rescue/CHARGING SECTION/BQ 25890H Charging Section Interactive Smartboard.html",
       "size": 95157,
@@ -81,10 +121,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_1_2",
+      "id": "repo_3_2",
       "title": "Charging Flow Diagram",
       "filename": "Charging Flow Diagram.html",
-      "categoryId": "cat_1",
+      "categoryId": "cat_3",
       "categoryName": "CHARGING SECTION",
       "path": "Tech Rescue/CHARGING SECTION/Charging Flow Diagram.html",
       "size": 108133,
@@ -92,10 +132,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_1_3",
+      "id": "repo_3_3",
       "title": "OVP SECTION Interactive Smartboard",
       "filename": "OVP SECTION Interactive Smartboard.html",
-      "categoryId": "cat_1",
+      "categoryId": "cat_3",
       "categoryName": "CHARGING SECTION",
       "path": "Tech Rescue/CHARGING SECTION/OVP SECTION Interactive Smartboard.html",
       "size": 85207,
@@ -103,10 +143,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_2_1",
+      "id": "repo_4_1",
       "title": "I2C Communication Protocol Smartboard",
       "filename": "I2C Communication Protocol Smartboard.html",
-      "categoryId": "cat_2",
+      "categoryId": "cat_4",
       "categoryName": "COMMUNICATION PROTOCOL",
       "path": "Tech Rescue/COMMUNICATION PROTOCOL/I2C Communication Protocol Smartboard.html",
       "size": 80474,
@@ -114,10 +154,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_2_2",
+      "id": "repo_4_2",
       "title": "RFFE Communication Protocol Smartboard",
       "filename": "RFFE Communication Protocol Smartboard.html",
-      "categoryId": "cat_2",
+      "categoryId": "cat_4",
       "categoryName": "COMMUNICATION PROTOCOL",
       "path": "Tech Rescue/COMMUNICATION PROTOCOL/RFFE Communication Protocol Smartboard.html",
       "size": 75253,
@@ -125,10 +165,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_2_3",
+      "id": "repo_4_3",
       "title": "SPI Communication Protocol Smartboard",
       "filename": "SPI Communication Protocol Smartboard.html",
-      "categoryId": "cat_2",
+      "categoryId": "cat_4",
       "categoryName": "COMMUNICATION PROTOCOL",
       "path": "Tech Rescue/COMMUNICATION PROTOCOL/SPI Communication Protocol Smartboard.html",
       "size": 74279,
@@ -136,10 +176,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_3_1",
+      "id": "repo_5_1",
       "title": "LCD BACKLIGHT SECTION (PMI 8952 _ 8937)",
       "filename": "LCD BACKLIGHT SECTION (PMI 8952 _ 8937).html",
-      "categoryId": "cat_3",
+      "categoryId": "cat_5",
       "categoryName": "LCD BACKLIGHT SECTION",
       "path": "Tech Rescue/LCD BACKLIGHT SECTION/LCD BACKLIGHT SECTION (PMI 8952 _ 8937).html",
       "size": 81911,
@@ -147,10 +187,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_3_2",
+      "id": "repo_5_2",
       "title": "LCD Backlight Section",
       "filename": "LCD Backlight Section.html",
-      "categoryId": "cat_3",
+      "categoryId": "cat_5",
       "categoryName": "LCD BACKLIGHT SECTION",
       "path": "Tech Rescue/LCD BACKLIGHT SECTION/LCD Backlight Section.html",
       "size": 105447,
@@ -158,10 +198,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_4_1",
+      "id": "repo_6_1",
       "title": "LCD Display Graphic Section",
       "filename": "LCD Display Graphic Section.html",
-      "categoryId": "cat_4",
+      "categoryId": "cat_6",
       "categoryName": "LCD GRAPHIC SECTION",
       "path": "Tech Rescue/LCD GRAPHIC SECTION/LCD Display Graphic Section.html",
       "size": 90812,
@@ -169,10 +209,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_4_2",
+      "id": "repo_6_2",
       "title": "LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard",
       "filename": "LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard.html",
-      "categoryId": "cat_4",
+      "categoryId": "cat_6",
       "categoryName": "LCD GRAPHIC SECTION",
       "path": "Tech Rescue/LCD GRAPHIC SECTION/LCD GRAPHIC SECTION (PMI 8952 _ 8937) Smartboard.html",
       "size": 83541,
@@ -180,10 +220,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_1",
+      "id": "repo_7_1",
       "title": "NETWORK APT IC Interactive Smartboard",
       "filename": "NETWORK APT IC Interactive Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_7",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/NETWORK APT IC Interactive Smartboard.html",
       "size": 85015,
@@ -191,10 +231,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_2",
+      "id": "repo_7_2",
       "title": "SP3T RF SWITCH (Band 20 _ Band 28 _ 28B) Smartboard",
       "filename": "SP3T RF SWITCH (Band 20 _ Band 28 _ 28B) Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_7",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/SP3T RF SWITCH (Band 20 _ Band 28 _ 28B) Smartboard.html",
       "size": 82719,
@@ -202,10 +242,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_3",
+      "id": "repo_7_3",
       "title": "SPDT RF SWITCH (Band 20 _ Band 28) Smartboard",
       "filename": "SPDT RF SWITCH (Band 20 _ Band 28) Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_7",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/SPDT RF SWITCH (Band 20 _ Band 28) Smartboard.html",
       "size": 78706,
@@ -213,10 +253,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_5_4",
+      "id": "repo_7_4",
       "title": "WTR2965 RF IC Network Section Smartboard",
       "filename": "WTR2965 RF IC Network Section Smartboard.html",
-      "categoryId": "cat_5",
+      "categoryId": "cat_7",
       "categoryName": "NETWORK SECTION",
       "path": "Tech Rescue/NETWORK SECTION/WTR2965 RF IC Network Section Smartboard.html",
       "size": 87950,
@@ -224,10 +264,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_6_1",
+      "id": "repo_8_1",
       "title": "ON _ OFF SECTION Interactive Smartboard",
       "filename": "ON _ OFF SECTION Interactive Smartboard.html",
-      "categoryId": "cat_6",
+      "categoryId": "cat_8",
       "categoryName": "ON - OFF SECTION",
       "path": "Tech Rescue/ON - OFF SECTION/ON _ OFF SECTION Interactive Smartboard.html",
       "size": 80386,
@@ -235,10 +275,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_1",
+      "id": "repo_9_1",
       "title": "MT6358W PMIC Smartboard",
       "filename": "MT6358W PMIC Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_9",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/MT6358W PMIC Smartboard.html",
       "size": 84800,
@@ -246,10 +286,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_2",
+      "id": "repo_9_2",
       "title": "MediaTek Power IC Interactive Smartboard",
       "filename": "MediaTek Power IC Interactive Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_9",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/MediaTek Power IC Interactive Smartboard.html",
       "size": 83222,
@@ -257,10 +297,10 @@
       "source": "repo"
     },
     {
-      "id": "repo_7_3",
+      "id": "repo_9_3",
       "title": "Qualcomm Power IC Interactive Smartboard",
       "filename": "Qualcomm Power IC Interactive Smartboard.html",
-      "categoryId": "cat_7",
+      "categoryId": "cat_9",
       "categoryName": "POWER SECTION",
       "path": "Tech Rescue/POWER SECTION/Qualcomm Power IC Interactive Smartboard.html",
       "size": 84337,
