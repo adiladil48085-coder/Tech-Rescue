@@ -326,7 +326,7 @@
                   <p>Create custom categories and folders with accent colors that persist across all five global themes.</p>
                 </div>
 
-                <!-- NEW: CREATE CUSTOM CATEGORY -->
+                <!-- CREATE NEW CATEGORY -->
                 <div class="surface-card">
                   <h4 style="margin-bottom:10px;">Create New Category</h4>
                   <div class="form-grid">
@@ -344,8 +344,10 @@
                     </div>
                   </div>
                   <button class="btn btn-primary" onclick="createCustomCategory()">+ Create Category</button>
+                  <div id="customCategoriesList" style="margin-top:14px;"></div>
                 </div>
 
+                <!-- CREATE NEW FOLDER -->
                 <div class="surface-card">
                   <h4 style="margin-bottom:10px;">Create New Folder</h4>
                   <div class="form-grid">
@@ -461,12 +463,27 @@
   <script src="assets/js/db.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
-    // Custom Category creator (bridges with app.js state & helpers)
+    function rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh() {
+      const el = document.getElementById('customCategoriesList');
+      if (!el || typeof state === 'undefined') return;
+      const list = state.customCategories || [];
+      if (!list.length) {
+        el.innerHTML = '<p style="font-size:12.5px;color:var(--text-muted);">No custom categories added yet.</p>';
+        return;
+      }
+      el.innerHTML = '<div class="flex-row">' + list.map(c => `
+        <span class="badge badge-local" style="padding:6px 10px;gap:8px;border:1px solid ${esc(c.color || '#ec4899')}">
+          <span>${esc(c.icon || '📁')} ${esc(c.name)}</span>
+          <button type="button" class="btn btn-sm btn-danger-outline" style="padding:1px 6px;" onclick="deleteCustomCategory('${esc(c.id)}')">✕</button>
+        </span>
+      `).join('') + '</div>';
+    }
+
     window.createCustomCategory = function () {
       const nameEl = document.getElementById('customCatNameInput');
       const colorEl = document.getElementById('customCatColorInput');
       const iconEl = document.getElementById('customCatIconInput');
-      const name = (nameEl && nameEl.value || '').trim();
+      const name = ((nameEl && nameEl.value) || '').trim();
       if (!name) {
         if (typeof toast === 'function') toast('Category name is required.', 'error');
         return;
@@ -489,8 +506,34 @@
       if (typeof fillCategoryAndFolderSelects === 'function') fillCategoryAndFolderSelects();
       if (typeof renderSidebar === 'function') renderSidebar();
       if (typeof renderHome === 'function') renderHome();
+      rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
       if (typeof toast === 'function') toast('New category created!', 'success');
     };
+
+    window.deleteCustomCategory = function (id) {
+      if (typeof state === 'undefined') return;
+      const cat = (state.customCategories || []).find(c => c.id === id);
+      if (!cat) return;
+      const doDelete = () => {
+        state.customCategories = (state.customCategories || []).filter(c => c.id !== id);
+        state.folders = (state.folders || []).filter(f => f.categoryId !== id);
+        if (typeof saveState === 'function') saveState();
+        if (typeof fillCategoryAndFolderSelects === 'function') fillCategoryAndFolderSelects();
+        if (typeof renderSidebar === 'function') renderSidebar();
+        if (typeof renderHome === 'function') renderHome();
+        rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
+        if (typeof toast === 'function') toast('Custom category deleted.', 'success');
+      };
+      if (typeof confirmDelete === 'function') {
+        confirmDelete('Delete Custom Category', `Delete category "${cat.name}"?`, doDelete);
+      } else {
+        doDelete();
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh, 120);
+    });
   </script>
 </body>
 </html>
