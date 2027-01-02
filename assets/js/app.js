@@ -165,7 +165,6 @@ function allLessonsList() {
   });
   return [...repoWithMoves, ...localAsLessons];
 }
-}
 
 /* ---------- Initialization ---------- */
 async function init() {
@@ -268,8 +267,6 @@ function switchSettingsTab(tabName) {
     rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
     renderMoveFileControls();
     renderFoldersTable();
-  }
-    if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
   }
   if (tabName === 'delete') renderDeleteCenter();
   if (tabName === 'notes') renderNotesView('settings');
@@ -959,7 +956,6 @@ function renderFoldersTable() {
     </tr>`;
   }).join('') || '<tr><td colspan="6" style="color:var(--text-muted)">No custom folders created yet.</td></tr>';
 }
-
 window.updateFolderColor = (id, color) => {
   const f = state.folders.find(x => x.id === id);
   if (f) { f.color = color; saveState(true); renderSidebar(); }
