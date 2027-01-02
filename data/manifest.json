@@ -114,6 +114,14 @@
       "color": "#6366f1",
       "icon": "\ud83d\udcc1",
       "source": "repo"
+    },
+    {
+      "id": "cat_15",
+      "name": "\ud83d\ude80  PROJECT IDEAS \ud83d\udee0\ufe0f \u26a1",
+      "displayName": "\ud83d\ude80  PROJECT IDEAS \ud83d\udee0\ufe0f \u26a1",
+      "color": "#6366f1",
+      "icon": "\ud83d\udcc1",
+      "source": "repo"
     }
   ],
   "lessons": [
@@ -500,6 +508,17 @@
       "path": "Tech Rescue/Test File/Tool kit list.docx",
       "size": 22105,
       "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "source": "repo"
+    },
+    {
+      "id": "repo_15_1",
+      "title": "Screenshot 2027-01-02 001352",
+      "filename": "Screenshot 2027-01-02 001352.png",
+      "categoryId": "cat_15",
+      "categoryName": "\ud83d\ude80  PROJECT IDEAS \ud83d\udee0\ufe0f \u26a1",
+      "path": "Tech Rescue/\ud83d\ude80  PROJECT IDEAS \ud83d\udee0\ufe0f \u26a1/Screenshot 2027-01-02 001352.png",
+      "size": 768328,
+      "type": "image/png",
       "source": "repo"
     }
   ]
