@@ -152,7 +152,19 @@ function allLessonsList() {
     uploadedAt: f.uploadedAt,
     source: 'local'
   }));
-  return [...manifest.lessons, ...localAsLessons];
+  const overrides = state.fileMoves || {};
+  const repoWithMoves = manifest.lessons.map(l => {
+    const ov = overrides[l.id];
+    if (!ov) return l;
+    const targetCat = cats.find(c => c.id === ov.categoryId);
+    return Object.assign({}, l, {
+      categoryId: ov.categoryId || l.categoryId,
+      folderId: ov.folderId !== undefined ? ov.folderId : (l.folderId || ''),
+      categoryName: (targetCat && (targetCat.displayName || targetCat.name)) || l.categoryName
+    });
+  });
+  return [...repoWithMoves, ...localAsLessons];
+}
 }
 
 /* ---------- Initialization ---------- */
@@ -253,7 +265,10 @@ function switchSettingsTab(tabName) {
   if (panel) panel.classList.add('active');
   if (tabName === 'files') renderFilesTable();
   if (tabName === 'folders') {
+    rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
+    renderMoveFileControls();
     renderFoldersTable();
+  }
     if (typeof rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh === 'function') rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
   }
   if (tabName === 'delete') renderDeleteCenter();
@@ -630,6 +645,7 @@ function fillCategoryAndFolderSelects() {
     const el = document.getElementById(id);
     if (el) el.innerHTML = lessonOpts;
   });
+  if (typeof renderMoveFileControls === 'function') renderMoveFileControls();
 }
 
 /* ---------- 1. PROFILE MANAGEMENT ---------- */
@@ -925,21 +941,25 @@ window.createFolder = () => {
 function renderFoldersTable() {
   const tbody = document.getElementById('foldersTableBody');
   if (!tbody) return;
+  const lessons = allLessonsList();
   tbody.innerHTML = state.folders.map(f => {
     const cat = allCategories().find(c => c.id === f.categoryId);
-    const count = localFiles.filter(x => x.folderId === f.id).length;
+    const count = lessons.filter(x => x.folderId === f.id).length;
     return `<tr>
-      <td><span style="color:${esc(f.color)}">${esc(f.icon)}</span> <strong>${esc(f.name)}</strong></td>
+      <td><span style="color:${esc(f.color)}">${esc(f.icon || '📁')}</span> <strong>${esc(f.name)}</strong></td>
       <td>${esc(cat ? getCategoryDisplayName(cat) : '—')}</td>
+      <td style="color:var(--text-secondary);font-size:12px;">${esc(f.description || '—')}</td>
       <td><input type="color" value="${esc(f.color || '#38bdf8')}" onchange="updateFolderColor('${esc(f.id)}', this.value)" /></td>
       <td>${count} file(s)</td>
       <td>
+        <button class="btn btn-sm" onclick="editFolderDetails('${esc(f.id)}')">Edit</button>
         <button class="btn btn-sm" onclick="renameFolder('${esc(f.id)}')">Rename</button>
         <button class="btn btn-sm btn-danger-outline" onclick="deleteFolder('${esc(f.id)}')">Delete</button>
       </td>
     </tr>`;
-  }).join('') || '<tr><td colspan="5" style="color:var(--text-muted)">No custom folders created yet.</td></tr>';
+  }).join('') || '<tr><td colspan="6" style="color:var(--text-muted)">No custom folders created yet.</td></tr>';
 }
+
 window.updateFolderColor = (id, color) => {
   const f = state.folders.find(x => x.id === id);
   if (f) { f.color = color; saveState(true); renderSidebar(); }
@@ -964,6 +984,121 @@ window.deleteFolder = (id) => {
     renderFoldersTable();
     renderSidebar();
   });
+};
+
+window.editFolderDetails = (id) => {
+  const f = state.folders.find(x => x.id === id);
+  if (!f) return;
+  const nextIcon = prompt('Icon / Emoji:', f.icon || '📁');
+  if (nextIcon !== null && nextIcon.trim()) f.icon = nextIcon.trim();
+  const nextDesc = prompt('Description:', f.description || '');
+  if (nextDesc !== null) f.description = nextDesc.trim();
+  const cats = allCategories();
+  const catHint = cats.map((c, i) => `${i + 1}: ${getCategoryDisplayName(c)}`).join('\n');
+  const pick = prompt(`Move folder to category number (leave blank to keep):\n${catHint}`);
+  if (pick && pick.trim()) {
+    const idx = Number(pick.trim()) - 1;
+    if (cats[idx]) f.categoryId = cats[idx].id;
+  }
+  saveState();
+  fillCategoryAndFolderSelects();
+  renderFoldersTable();
+  renderSidebar();
+};
+
+window.addSidebarCategory = () => {
+  const name = (document.getElementById('newCatNameInput')?.value || '').trim();
+  const icon = (document.getElementById('newCatIconInput')?.value || '📁').trim() || '📁';
+  const color = document.getElementById('newCatColorInput')?.value || '#ec4899';
+  if (!name) { toast('Category name is required.', 'error'); return; }
+  state.customCategories = state.customCategories || [];
+  const newCat = { id: 'custom_cat_' + Date.now(), name, displayName: name, color, icon, source: 'local' };
+  state.customCategories.push(newCat);
+  state.expandedCategories[newCat.id] = true;
+  document.getElementById('newCatNameInput').value = '';
+  saveState();
+  fillCategoryAndFolderSelects();
+  rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
+  renderSidebar();
+  renderHome();
+  toast('New category added to sidebar.', 'success');
+};
+
+window.renameAnyCategory = (catId) => {
+  const cat = allCategories().find(c => c.id === catId);
+  if (!cat) return;
+  const current = getCategoryDisplayName(cat);
+  const nextName = prompt('Edit category display name:', current);
+  if (!nextName || !nextName.trim()) return;
+  state.dashboardHome.categoryDisplayNames = state.dashboardHome.categoryDisplayNames || {};
+  state.dashboardHome.categoryDisplayNames[catId] = nextName.trim();
+  const custom = (state.customCategories || []).find(c => c.id === catId);
+  if (custom) { custom.name = nextName.trim(); custom.displayName = nextName.trim(); }
+  saveState();
+  fillCategoryAndFolderSelects();
+  rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh();
+  renderFoldersTable();
+  renderFilesTable();
+  renderSidebar();
+  renderHome();
+  toast('Category name updated.', 'success');
+};
+
+function rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh() {
+  const tbody = document.getElementById('categoryManageBody');
+  if (!tbody) return;
+  const cats = allCategories();
+  tbody.innerHTML = cats.map(c => `
+    <tr>
+      <td><span class="cat-dot" style="display:inline-block;margin-right:6px;background:${esc(c.color || '#6366f1')}"></span>${esc(c.icon || '📁')}</td>
+      <td><span class="badge ${c.source === 'repo' ? 'badge-repo' : 'badge-local'}">${c.source === 'repo' ? 'Repo' : 'Custom'}</span></td>
+      <td><strong>${esc(getCategoryDisplayName(c))}</strong></td>
+      <td><button class="btn btn-sm" onclick="renameAnyCategory('${esc(c.id)}')">Edit Name</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderMoveFileControls() {
+  const fileSel = document.getElementById('moveFileSelect');
+  const catSel = document.getElementById('moveTargetCategorySelect');
+  if (!fileSel || !catSel) return;
+  const files = allLessonsList();
+  const cats = allCategories();
+  fileSel.innerHTML = files.map(f => `<option value="${esc(f.id)}">[${f.source === 'repo' ? 'Repo' : 'Local'}] ${esc(f.filename || f.title)}</option>`).join('');
+  catSel.innerHTML = cats.map(c => `<option value="${esc(c.id)}">${esc(getCategoryDisplayName(c))}</option>`).join('');
+  syncMoveFolderOptions();
+}
+
+window.syncMoveFolderOptions = () => {
+  const catId = document.getElementById('moveTargetCategorySelect')?.value;
+  const folderSel = document.getElementById('moveTargetFolderSelect');
+  if (!folderSel) return;
+  const matching = state.folders.filter(f => !catId || f.categoryId === catId);
+  folderSel.innerHTML = `<option value="">(Root / No Folder)</option>` + matching.map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
+};
+
+window.moveSelectedFile = async () => {
+  const fileId = document.getElementById('moveFileSelect')?.value;
+  const catId = document.getElementById('moveTargetCategorySelect')?.value;
+  const folderId = document.getElementById('moveTargetFolderSelect')?.value || '';
+  if (!fileId || !catId) return;
+
+  const localRec = localFiles.find(f => f.id === fileId);
+  if (localRec) {
+    localRec.categoryId = catId;
+    localRec.folderId = folderId;
+    await TRDB.putFile(localRec);
+  } else {
+    state.fileMoves = state.fileMoves || {};
+    state.fileMoves[fileId] = { categoryId: catId, folderId };
+    saveState(true);
+  }
+  saveState();
+  renderFilesTable();
+  renderFoldersTable();
+  renderSidebar();
+  renderHome();
+  toast('File moved successfully.', 'success');
 };
 
 /* ---------- 7. SAVE & BACKUP ---------- */
