@@ -258,7 +258,7 @@
               <button class="settings-tab" data-tab="editor">3. Dashboard Editor</button>
               <button class="settings-tab" data-tab="branding">4. Web App Branding</button>
               <button class="settings-tab" data-tab="files">5. File Manager</button>
-              <button class="settings-tab" data-tab="folders">6. Folder Management</button>
+              <button class="settings-tab" data-tab="folders">6. Category & Folder Management</button>
               <button class="settings-tab" data-tab="backup">7. Save & Backup</button>
               <button class="settings-tab" data-tab="delete">8. Delete Management</button>
               <button class="settings-tab" data-tab="notes">9. Note Pad</button>
@@ -413,12 +413,60 @@
                 </div>
               </div>
 
-              <!-- 6. FOLDER MANAGEMENT -->
+<!-- 6. CATEGORY & FOLDER MANAGEMENT -->
               <div class="settings-panel" id="panel-folders">
                 <div class="panel-header">
-                  <h3>6. Folder Creation & Management</h3>
-                  <p>Create custom folders with accent colors that persist across all five global themes.</p>
+                  <h3>6. Category & Folder Management</h3>
+                  <p>Add or rename sidebar categories, customize folders (name, icon, color, description), and move files between categories or folders.</p>
                 </div>
+
+                <!-- CATEGORY ADD / RENAME (LOCAL STORAGE) -->
+                <div class="surface-card">
+                  <h4 style="margin-bottom:10px;">Categories (Add / Edit Name)</h4>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>New Category Name</label>
+                      <input class="form-control" id="newCatNameInput" placeholder="e.g. SENSOR SECTION" />
+                    </div>
+                    <div class="form-group">
+                      <label>Icon (Emoji)</label>
+                      <input class="form-control" id="newCatIconInput" value="🧭" />
+                    </div>
+                    <div class="form-group">
+                      <label>Accent Color</label>
+                      <input class="form-control" id="newCatColorInput" type="color" value="#ec4899" style="height:40px;padding:4px;" />
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" onclick="addSidebarCategory()">+ Add Category</button>
+
+                  <div style="margin-top:16px;overflow-x:auto;">
+                    <table class="data-table">
+                      <thead><tr><th>Category</th><th>Type</th><th>Display Name</th><th>Action</th></tr></thead>
+                      <tbody id="categoryManageBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- MOVE ANY FILE (HTML, PDF, JPG, ETC.) TO CATEGORY / FOLDER -->
+                <div class="surface-card">
+                  <h4 style="margin-bottom:10px;">Move Files Between Categories & Folders</h4>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Select File</label>
+                      <select class="form-control" id="moveFileSelect"></select>
+                    </div>
+                    <div class="form-group">
+                      <label>Target Category</label>
+                      <select class="form-control" id="moveTargetCategorySelect" onchange="syncMoveFolderOptions()"></select>
+                    </div>
+                    <div class="form-group">
+                      <label>Target Folder</label>
+                      <select class="form-control" id="moveTargetFolderSelect"></select>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" onclick="moveSelectedFile()">Move File</button>
+                </div>
+
                 <div class="surface-card">
                   <div class="form-grid">
                     <div class="form-group"><label>Folder Name</label><input class="form-control" id="folderNameInput" placeholder="e.g. USB-C Diagnostics" /></div>
@@ -431,12 +479,11 @@
                 </div>
                 <div class="surface-card" style="overflow-x:auto;">
                   <table class="data-table">
-                    <thead><tr><th>Folder</th><th>Category</th><th>Color</th><th>Files</th><th>Actions</th></tr></thead>
+                    <thead><tr><th>Folder</th><th>Category</th><th>Description</th><th>Color</th><th>Files</th><th>Actions</th></tr></thead>
                     <tbody id="foldersTableBody"></tbody>
                   </table>
                 </div>
               </div>
-
               <!-- 7. SAVE & BACKUP -->
               <div class="settings-panel" id="panel-backup">
                 <div class="panel-header">
